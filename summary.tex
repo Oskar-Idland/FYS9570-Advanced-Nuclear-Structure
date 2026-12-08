@@ -1,0 +1,1684 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{titlesec}
+%\usepackage[mathletters]{ucs} %uniocde PDFLaTeX
+%\usepackage[utf8x]{inputenc}
+
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math} %unicode XeLaTeX
+\usepackage{mathtools} %for \abs{x}
+%\setmainfont{TeX Gyre Schola}
+%\setmathfont{TeX Gyre Schola Math}
+\usepackage{fontenc}
+\usepackage[margin=1.5in]{geometry}
+\usepackage{enumerate}
+\newtheorem{theorem}{Theorem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0.5cm}
+\usepackage{graphics}
+\graphicspath{{figs/}}
+\usepackage{graphicx} % Required for including images
+\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage{bigintcalc}
+\usepackage{pythonhighlight} %for pythonkode \begin{python}   \end{python}
+\usepackage{appendix}
+\usepackage{arydshln}
+\usepackage{physics}
+\usepackage{booktabs} 
+\usepackage{adjustbox}
+\usepackage{mdframed}
+\usepackage{relsize}
+\usepackage{physics}
+\usepackage[thinc]{esdiff}
+\usepackage{esint}  %for lukket-linje-integral
+\usepackage{xfrac} %for sfrac
+\usepackage[colorlinks=true,linktoc=page]{hyperref} %for linker, må ha med hypersetup
+\usepackage[nameinlink]{cleveref} % to be loaded after hyperref
+%\usepackage{amssymb} %\mathbb{R} for reelle tall, \mathcal{B} for 'matte'-font
+\usepackage{listings} %for kode/lstlisting
+\usepackage{verbatim}
+\usepackage{graphicx,wrapfig,lipsum,caption} %for wrapping av bilder
+\usepackage[english]{babel}
+\usepackage{cancel}
+%\usepackage{alphabeta}
+\usepackage{mhchem} % for atom notasjon
+%\definecolor{codegreen}{rgb}{0,0.6,0}
+%\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+%\definecolor{codepurple}{rgb}{0.58,0,0.82}
+%\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+%\lstdefinestyle{mystyle}{
+%     backgroundcolor=\color{backcolour},   
+%     commentstyle=\color{codegreen},
+%     keywordstyle=\color{magenta},
+%     numberstyle=\tiny\color{codegray},
+%     stringstyle=\color{codepurple},
+%     basicstyle=\ttfamily\footnotesize,
+%     breakatwhitespace=false,
+%     breaklines=true,
+%     captionpos=b,
+%     keepspaces=true,
+%     numbers=left,
+%     numbersep=5pt,
+%     showspaces=false,
+%     showstringspaces=false,
+%     showtabs=false,
+%     tabsize=2
+% }
+% \lstset{style=mystyle}
+\author{Oskar Idland}
+\title{FYS9570 - Advanced Nuclear Structure}
+\date{}
+\begin{document}
+% \tableofcontents
+\maketitle
+\newpage
+
+\section{Liquid-Drop Model}
+\subsection{Assumptions}
+\begin{itemize}
+    \item The nucleus is like a liquid drop with constant density. 
+    \item Nucleon binding energy is assumed to come from interactions with a few neighbors, which are corrected with correction terms
+    \item Free parameters are fitted to data close to the valley of stability. 
+\end{itemize}
+
+
+\begin{equation}
+  B(N, Z) = \textcolor{red}{a_{V}}A - \textcolor{blue}{a_{S}}A^{2/3} - \textcolor{ForestGreen}{a_{C}} \frac{Z^2}{A^{1/3}} - \textcolor{orange}{a_{I}} \frac{(N - Z)^2}{A} ± \textcolor{purple}{δ}
+\end{equation}
+\begin{itemize}
+    \item $\textcolor{red}{a_{V}}A$: The volume term assumes all nucleons interact with their neighbors in equal amounts
+    \item $\textcolor{blue}{a_{S}}A^{2/3}$ The surface term corrects for the fact that nucleons on the surface have fewer neighbors to interact with.
+    \item $\textcolor{ForestGreen}{a_{C}} \frac{Z^2}{A^{1/3}}$: The Coulomb term corrects for the fact that protons repel each other.
+    \item $\textcolor{orange}{a_{I}} \frac{(N - Z)^2}{A}$: The asymmetry term corrects for the fact that the Pauli principle favors equal numbers of protons and neutrons.
+    \item $\textcolor{purple}{δ}$: The pairing term corrects for the fact that nucleons like to pair up.
+\end{itemize}
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{LQ_binding.png}
+\caption{Per-nucleon binding energy from liquid-drop model and its comparison to experimental data.}
+\label{fig: LQ_binding}
+\end{figure}
+
+
+\subsection{Pitfalls}
+\begin{itemize}
+    \item Does not take shell effects into account. 
+    \item Parameters fitted to nuclei close to valley of stability. May not be accurate further away. 
+    \item Gives no information about deformation. 
+    \item Does not give information about excited states.
+\end{itemize}
+
+
+\section{The Fermi Gas Model} 
+\subsection{Assumptions}
+\noindent
+\begin{minipage}[t]{0.65\textwidth}
+\vspace{0pt}
+\begin{itemize}
+    \item Nucleons are treated as a non-interacting gas in a mean-field potential.
+    \item Separate potential for neutrons and protons.
+    \item Pairs of nucleons occupy the lowest available state, meaning energy is needed to excite nucleons to higher states.
+    \item Assumes size of nucleus $r = r_0A^{1/3}$ $→$ nuclear matter density. 
+    \item Easy to assume potential to be a square well.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{-.75cm}
+\centering
+\includegraphics[width=\linewidth]{fermi_gas.png}
+\captionof{figure}{Nucleons in a square well potential}
+\label{fig: fermi_gas}
+\end{minipage}
+
+
+\subsection{Choice of Potential}
+\begin{minipage}[t]{0.6\textwidth}
+\vspace{0pt}
+  \subsubsection{Spherical Harmonic Oscillator}
+\begin{itemize}
+    \item \textcolor{ForestGreen}{Can be solved analytically}
+    \item \textcolor{red}{Not flat}
+    \item \textcolor{red}{Does not go to zero}
+    \item Does not predict all the correct magic numbers: \textcolor{ForestGreen}{2}, \textcolor{ForestGreen}{8}, \textcolor{ForestGreen}{20}, \textcolor{red}{40}, \textcolor{red}{70}, \textcolor{red}{112}
+\end{itemize}
+
+\subsubsection{Square Well Potential}
+\begin{itemize}
+    \item \textcolor{ForestGreen}{Can be solved analytically for finite depth}
+    \item \textcolor{ForestGreen}{Flat in center}
+    \item \textcolor{red}{Unrealistically sharp edge}
+\end{itemize}
+
+\subsubsection{Woods-Saxon Potential}
+\begin{itemize}
+    \item \textcolor{ForestGreen}{Realistic Shape}
+    \item \textcolor{red}{Can not be solved analytically}
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0cm}
+    \centering
+\includegraphics[width=\textwidth]{potential_comparison.png}
+\captionof{figure}{Comparison of different potentials.}
+\label{fig: potential_comparison}
+\end{minipage}
+
+\section{Modified Harmonic Oscillator}
+% \subsection{Assumptions}
+% \begin{itemize}
+%     \item Assumes a square potential
+%     \item Can by symmetric or not in x,y,z directions
+% \end{itemize}
+
+Potential $V(r)$: 
+\begin{equation}
+  V(r) = \frac{mω_x^2}{2}x^2 + \frac{mω_y^2}{2}y^2 + \frac{mω_z^2}{2}z^2
+\end{equation}
+Energy as a function of nodes in each direction:
+\begin{equation}
+  E = ℏω_x\left(n_x + \frac{1}{2}\right) + ℏω_y\left(n_y + \frac{1}{2}\right) + ℏω_z\left(n_z + \frac{1}{2}\right)
+\end{equation}
+
+If $V$ is symmetric then $E$ can be simplified:
+\begin{equation}
+  E = ℏω\left(n_x + n_y + n_z + \frac{3}{2}\right)
+\end{equation}
+This gives a degeneracy in energy levels, leading to magic numbers. 
+
+\subsection{Modifying the Potential}
+\begin{equation}
+  V_{\text{eff}}(r) = V(r) + \frac{ℏ^2l(l+1)}{2mr^2}
+\end{equation}
+The $l^2$ term makes the potential flatter. Now we get energy dependency on both radius and angular momentum:
+\begin{equation}
+  E = ℏω\left(N + \frac{3}{2}\right) \quad , \quad  N = 2n + l
+\end{equation}
+Yet we still do not get the correct magic numbers. 
+
+\subsection{Spin-Orbit Coupling}
+Just coupling the electromagnetic force between nucleons was not enough as it just created hyperfine splitting, shown in~\cref{fig: elmag_spin-orbit}. The strong force also needs spin-orbit coupling. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{elmag_spin-orbit.png}
+\caption{Electromagnetic spin-orbit coupling. Splits levels a very small amount.}
+\label{fig: elmag_spin-orbit}
+\end{figure}
+
+This gives a new Hamiltonian: 
+\begin{equation}
+  H = - \frac{ℏ^2}{2m}∇^2 + \frac{1}{2} mω^2r^2 - C \vec{l} ⋅ \vec{s} 
+\end{equation}
+With energy eigenvalues:
+\begin{equation}
+  E_{nlj} = ℏω \left(2n + l + \frac{3}{2}\right) + C \frac{ℏ^2}{2} \begin{cases}
+    -l, &\text{ if }j = l + \frac{1}{2}\\
+    l + 1, &\text{ if }j = l - \frac{1}{2}
+  \end{cases} 
+\end{equation}
+The previous $l^2$ term gave a degeneracy of $4l + 1$, but now we get a degeneracy of $2j + 1 = 2l + 2$ for $j = l + \frac{1}{2}$ and $2j + 1 = 2l$ for $j = l - \frac{1}{2}$. This gives the correct magic numbers. We also observe intruder orbitals of different parity being lowered to a level below due to the spin-orbit coupling. 
+
+\subsection{Final Potential}
+\begin{equation}
+  V_{\text{MHO}} = \frac{Mω_0^2}{2}r^2 - κℏω_0 \left[2 \textcolor{red}{\vec{l} ⋅ \vec{s}} + μ \left(\textcolor{blue}{l^2} - \textcolor{ForestGreen}{\left<l^2\right>_{N}}\right)\right]
+\end{equation}
+\begin{itemize}
+  \item $\textcolor{red}{\vec{l} ⋅ \vec{s}}$ is the spin-coupling giving the correct magic numbers
+  \item $\textcolor{blue}{l^2}$ makes the H.O potential flatter and more realistic
+  \item $\textcolor{ForestGreen}{\left<l^2\right>_{N}}$ keeps the average energy of shell $N$ the same, pulling every $l$ orbital closer to the mean. 
+  \item $ω_0$: Radius of matter distribution
+  \item $κ$: Strength of spin-orbit coupling
+  \item $μ' = κμ$: Surface diffuseness
+\end{itemize}
+
+\section{Many-Body Interactions}
+The wavefunction of the nucleus is described by a non interacting part, $H_0$, and an interaction part, $V$.
+\begin{equation}
+  \left(H_0 +  V\right)ψ = Eψ
+\end{equation}
+In a single-particle basis we get the following expansion:
+\begin{equation}\label{eq: wavefunction_expansion}
+  \ket{ψ} = ∑_{i=1}^{∞} a_i \ket{ψ_i}  \quad , \quad \bra{ψ_i}\ket{ψ_j} = δ_{ij}
+\end{equation}
+With single particle energies given by:
+\begin{equation}
+  H_0 \ket{ψ_i} = E_i \ket{ψ}
+\end{equation}
+With a realistic nucleon-nucleon interaction we could model the problem, but it is computationally very costly to account for all possible interactions. We must simplify by dividing our nucleus into two parts: An inert core which we assume doesn't interact much, and valence nucleons orbiting on the outside interacting with each other. 
+
+\paragraph{Valence Nucleons:}
+Usually chosen to be the nucleons outside the nearest magic number separately for protons and nucleons. We set a limit on how many higher lying orbitals to include depending on the case and computational power available. More levels $ ⇒ $ more accurate. 
+
+\paragraph{Model Space:}
+The wavefunction is split into two parts, the model space , $M$, and the rest. Instead of an infinite number of states as in~\cref{eq: wavefunction_expansion}, we now have a finite number of states in the model space:
+\begin{equation}
+\ket{ψ'} = ∑_{i ∈ M}^{} a_i \ket{ψ_i}
+\end{equation}
+We have two projections, one inside $(\hat{P})$ and one outside ($\hat{Q}$) the model space
+\begin{equation}
+  \hat{P} = ∑_{i ∈ M}^{} \ket{ψ_i}\bra{ψ_i} \quad , \quad \hat{Q} = ∑_{i ∉ M}^{} \ket{ψ_i}\bra{ψ_i}
+\end{equation}
+
+\subsection{Effective Interactions}
+Instead of using the true wavefunction, we use a reduced wavefunction $\ket{ψ'}$ with an effective interaction $H_{\text{eff}}$. To find the correct energies, $E$, we must construct the effective interaction to reproduce them. The effective interaction is different for different model spaces. We usually get an effective charge of about $1.5e$ for protons and $0.5e$ for neutrons.
+\begin{equation}
+  \bra{ψ'}H_{\text{eff}}\ket{ψ'} = E \quad , \quad  H_{\text{eff}} = H_0 + V_{\text{eff}}
+\end{equation}
+
+\subsection{Two-Body Matrix Elements}
+In the case of two particles in the valence space around the doubly magic core, $h_0$ denotes their single-particle energies:
+\begin{equation}
+  H = H_0 + V_{\text{eff}}(1,2) \quad , \quad H_0 = h_0(1) + h_0(2)
+\end{equation}
+Instead of knowing the effective interaction between the two particles, $V_{\text{eff}}(1,2)$, we can instead fit the two-body matrix elements (TBME) to experimental data. 
+\begin{equation}
+  \bra{j_1j_2}V_{\text{eff}}\ket{j_1'j_2'}
+\end{equation}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{TBME_fitting.png}
+\caption{Extracting the TBME from the difference in energy needed to excite a un-coupled and coupled neutron}
+\label{fig: TBME_fitting}
+\end{figure}
+
+\paragraph{Example: $J^{π} = 0^{+}$ in the $\ce{^{18}O}$ in the $\left\{d_{5/2}, s_{1/2}\right\}$ model space}
+As $J^{π} = 0^{+}$ we know both orbitals must be coupled to $J = 0$. They must therefore be coupled to the same orbital, $d_{5/2}$ or $s_{1/2}$. Our Hamiltonian is therefore a $2 × 2$ matrix in which the diagonal elements represent the single particle energies and their interaction, while the off-diagonal elements represent the transition probability between the two orbitals: 
+\begin{equation}
+  H = 
+  \begin{pmatrix*}[r]
+   H_{11} & H_{12} \\
+   H_{21} & H_{22} \\
+  \end{pmatrix*} =
+  \begin{pmatrix}
+    2ε_{d_{5/2}} + \bra{\left(d_{5/2}\right)^2}V_{\text{eff}}\ket{\left(d_{5/2}\right)^2} & \bra{\left(d_{5/2}\right)^2}V_{\text{eff}}\ket{\left(s_{1/2}\right)^2}\\
+    \bra{\left(s_{1/2}\right)^2}V_{\text{eff}}\ket{\left(d_{5/2}\right)^2} & 2ε_{s_{1/2}} + \bra{s_{1/2}s_{1/2}}V_{\text{eff}}\ket{s_{1/2}s_{1/2}}
+  \end{pmatrix}
+\end{equation}
+
+\section{Isospin}
+We can treat protons and neutrons as the same particle when interacting through the strong-force. We label the proton as having isospin $t = 1/2$, while the neutrons have isospin $t = -1/2$. The total wavefunction must still be anti-symmetric to obey the Pauli-principle. As usual, for a given isospin $T$, we have projections $T_z ∈ \left\{-T, -T+1, \ldots , T-1, T\right\}$
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{isospin.png}
+\caption{Possible coupling between protons (red) and neutrons (blue) in terms of both spin and isospin.}
+\label{fig: isospin}
+\end{figure}
+
+\paragraph{Isobaric Mirror Nuclei}: 
+Nuclei with the same total number of nucleons, but inverted number of protons and neutrons. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .85\textwidth]{isobaric_analog-state.png}
+\caption{Level scheme comparison of the isobaric mirror nuclei $\ce{^{45}_{23}V_{22}}$ and $\ce{^{45}_{22}Ti_{23}}$.}
+\label{fig: isobaric_analog-state}
+\end{figure}
+
+
+\section{Electromagnetic Moments}
+We have multiple electromagnetic moments such as monopole, dipole, quadrupole etc. 
+
+\paragraph{Monopole:}
+The monopole moment is the total charge of the nucleus. To change this moment means to change the charge or size of the nucleus. 
+
+\paragraph{Dipole:}
+The dipole moment is the separation of charge in the nucleus. This means the protons and neutrons are split a bit apart from each other. This is not a stable configuration as the protons and neutrons are attracted, so the nucleons must oscillate back and forth. 
+
+\paragraph{Quadrupole:}
+The quadrupole moment tells us the shape of the nucleus. A positive quadrupole moment means the nucleus is prolate, while a negative quadrupole moment means the nucleus is oblate.
+
+\paragraph{Magnetic Dipole:}
+The magnetic dipole moment is the magnetic field generated by the nucleus. This is a combination of the orbital motion of the protons and the intrinsic spin of nucleons. The magnetic dipole moment can be measured by the hyperfine splitting of the energy levels in the atom.
+
+\subsection{Parity}
+Electric multipole moments have parity $π = (-1)^λ$, while magnetic multipole moments have parity $π = (-1)^{λ+1}$. For electric dipole moments, this means that the parity is negative, while for magnetic dipole moments, the parity is positive. Therefore, electric dipole moments are forbidden if parity is a good symmetry, while magnetic dipole moments are allowed.
+
+\subsection{Magnetic Dipole Moment}
+To calculate the total magnetic dipole moment $μ$ of a nucleus, we add up the contributions of orbital, $μ_l$, and spin, $μ_s$, magnetic moments of the nucleons:
+\begin{equation}
+  μ_l = g_l\frac{e}{2m_{e}} \vec{l} = g_l\frac{μ_{B}}{ℏ}\vec{l} \quad , \quad μ_s = g_s \frac{e}{2m_{e}} \vec{s} = g_s \frac{μ_{B}}{ℏ}\vec{s}
+\end{equation}
+The g-factor is a dimensionless weighting factor which scales how much spin and angular momentum contributes to the overall magnetic dipole moment. The reason for non-integer values of $g_s$ is that the nucleons are not point-like particles, but have an internal structure. The g-factors for protons and neutrons are given in the table below:
+\begin{center}
+\begin{tabular}{c|c|c}
+\hline
+Proton:  & $g_l = 1$ & $g_s = +5.5858$ \\
+Neutron: & $g_l = 0$ & $g_s = -3.8261$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{equation}
+  \vec{μ} = \frac{μ_{N}}{ℏ}\left(g_l\vec{l} + g_s\vec{s}\right)  \quad , \quad μ_{N} = \frac{eℏ}{2m_{N}}
+\end{equation}\label{eq: magnetic_moment}
+As $g_l ≠ g_s$ we get a magnetic moment which is not parallel to $\vec{J}$. It's only the projection of the magnetic moment along $\vec{J}$ which is measurable. The expectation value $ \left<\vec{μ}\right>$ is given as follows:
+\begin{equation} 
+  \left<\vec{μ}\right> = \frac{\vec{μ}  ⋅ \vec{J}}{\left|\vec{J}\right|} \frac{\vec{J}}{\left|\vec{J}\right|} = g \frac{μ_{N}}{ℏ} \vec{J}
+\end{equation}
+\begin{equation}
+  g = \frac{g_l\Big(j(j+1) + l(l+1) - s(s+1)\Big) + g_s\Big(j(j+1) + s(s+1) - l(l+1)\Big) }{1j(j+1)}
+\end{equation}
+\begin{equation}
+  g = g_l ± \frac{g_s - g_l}{2l+1}
+\end{equation}
+We can measure the g-factor by measuring the Larmor precession after putting the nucleus in a magnetic field. 
+
+
+\subsection{Schmidt Lines}
+Assuming a single nucleon outside a closed shell, we expect the magnetic moment of the nucleus to be entirely defined by the lone nucleon. The Schmidt lines are the calculated magnetic moment using~\cref{eq: magnetic_moment} for a single nucleon as a function of $J$, with either spin up or down, as shown in~\cref{fig: schmidt_lines}. If the measured magnetic moment is far from the Schmidt lines, this indicates that the nucleus is not a single nucleon outside a closed shell, but rather a more complex configuration. This functions as the Weisskopf units of magnetic moment. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{schmidt_lines.png}
+\caption{Schmidt lines for proton and neutrons}
+\label{fig: schmidt_lines}
+\end{figure}
+
+\section{Nuclear Deformation}
+To model deformation we use the spherical harmonics:
+\begin{equation}\label{eq: deformation}
+  R = R_0 \left[ 1 + ∑_{λ=0}^{∞} ∑_{μ=-λ}^{λ} a_{λμ}Y_{λμ}(θ,ϕ) \right]
+\end{equation}
+If $λ=1$ we have translation of the entire system. For $λ=2$ we have quadrupole deformation, which is the most common type of deformation. For $λ=3$ we have octupole deformation, which is less common. For $λ=4$ we have hexadecapole deformation, which is even less common etc. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .75\textwidth]{multipole_deformation.png}
+\caption{}
+\label{fig: multipole_deformation}
+\end{figure}
+
+With $λ = 2$, we get five values for $μ$, three of which describe the orientation and two of which describe the shape. By fixing the deformation along the z-axis, we only need the shape-describing parameters $a_{20} = β\cosγ$ and $a_{22} = 1/\sqrt{2}β\sinγ$, shown in~\cref{fig: deformation_parameters}. We can describe all shapes using values for $β$ from 0 to 1 and $γ$ from 0 to $60^∘$. If the deformation is purely prolate or oblate ($γ = 0$ or $γ = 60^∘$), we can describe the shape using only $β$, with negative values being oblate and positive values being prolate.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .65\textwidth]{deformation_parameters.png}
+\caption{}
+\label{fig: deformation_parameters}
+\end{figure}
+
+
+
+\subsection{Deformed Harmonic Oscillator}
+We can also define deformation using harmonic oscillators with the $ϵ$ parameter. 
+\begin{equation}
+  ϵ = \frac{ω_{\perp} - ω_z}{ω_0}  \quad , \quad β = \sqrt{π/5} \left(\frac{4}{3}ϵ + \frac{4}{9}ϵ^2 + \frac{4}{27}ϵ^3 + \cdots\right)
+\end{equation}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{harmonic_deformation.png}
+\caption{}
+\label{fig: harmonic_deformation}
+\end{figure}
+
+\section{Vibration}
+Tweaking~\cref{eq: deformation} to make the deformation time dependent we can model vibrations. 
+\begin{equation}\label{eq: time_dependent_deformation}
+  R(\textcolor{red}{t}) = R_0 \left[ 1 + ∑_{λ=0}^{∞} ∑_{μ=-λ}^{λ} \textcolor{red}{a_{λμ}(t)}Y_{λμ}(θ,ϕ) \right]
+\end{equation}
+The electric quadrupole moment is given by: 
+\begin{equation}
+  Q_z = ∫ \mathrm{d}^3r ρ(\vec{r})(3z^2 - r^2)
+\end{equation}
+
+All quadrupole shapes can be described by the two parameters $Q_{20}$ and $Q_{22}$, known as $β$ and $γ$, respectively.
+\begin{equation}
+  Q_z = Q_{20} = \sqrt{\frac{16π}{5}} ∫ \mathrm{d}^3r ρ(\vec{r})r^2Y_{20}(θ,ϕ) \quad , \quad Q_{22} = \sqrt{\frac{16π}{5}} ∫ \mathrm{d}^3r ρ(\vec{r})r^2Y_{22}(θ,ϕ)
+\end{equation}
+
+\section{Spectroscopic Quadrupole Moment $Q_s$}
+We do not observe the nucleus in its intrinsic frame $(x,y,z)$, but rather in the laboratory frame $(x',y',z')$. The charge distribution (i.e., the deformation) appears different in the laboratory frame because of the nucleus's angular momentum $\vec{I}$, whose projection $\vec{K}$ lies along the symmetry axis shown in~\cref{fig: spectroscopic_quadrupole}. This gives rise to the spectroscopic quadrupole moment $Q_s$, which differs from the intrinsic quadrupole moment $Q_0 = Q_{20} = Q_z$.
+\begin{equation}
+  Q_s = \frac{3K^2 - I(I+1)}{(I+1)(2I+3)}Q_0
+\end{equation}
+It is impossible to measure the spectroscopic quadrupole moment for a nucleus with $I = 0$ or $I = 1/2$, as both lead to $Q_s = 0$
+\begin{align}
+  &I =   0 \quad &⇒ \quad &K =    0 \quad &⇒ \quad &Q_s = 0 \\
+  &I = 1/2 \quad &⇒ \quad &K = ±1/2 \quad &⇒ \quad &Q_s = 0
+\end{align}
+The sign of $Q_s$ can differ from the sign of $Q_0$, as a rotating prolate can appear oblate in the laboratory frame, and vice versa.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .65\textwidth]{spectroscopic_quadrupole.png}
+\caption{}
+\label{fig: spectroscopic_quadrupole}
+\end{figure}
+
+\subsection{Wigner-Eckart Theorem}
+The Wigner-Eckart theorem lets us separate the matrix elements of the spherical tensor operator $\hat{T}_{λμ}$ in to a reduced matrix element (RME) and a Clebsch-Gordan coefficient. The reduced matrix element is independent of the projection quantum numbers $m_i$ and $m_f$, meaning it is independent of orientation in space. 
+\begin{equation}\label{eq: WE-theorem}
+  \bra{j_f m_f}\hat{T}_{λμ}\ket{j_i m_i} = \underbrace{\bra{j_f}\hat{T}_{λ}\ket{j_i}}_{\text{RME}} × \underbrace{\bra{j_f m_f λ μ}\ket{j_i m_i}}_{\text{C-G coefficient}} / \sqrt{2j_f + 1}
+\end{equation}
+
+Applying the Wigner-Eckart theorem from~\cref{eq: WE-theorem} we can relate the spectroscopic quadrupole moment to the reduced matrix element of the quadrupole operator $\hat{Q}_{20}$:
+\begin{equation}\label{eq: Q_s-comp}
+  Q_s(I) = \frac{\bra{I I 2 0}\ket{II}}{\sqrt{2I+1}} \bra{I}\hat{Q}_z\ket{I}
+\end{equation}
+With Clebsch-Gordan coefficient:
+\begin{equation}
+  \bra{I I 2 0}\ket{II} = \sqrt{\frac{I(2I-1)}{(I+1)(2I+3)}}
+\end{equation}
+We get the final: 
+\begin{equation}
+  Q_s(I) = \sqrt{\frac{I(2I-1)}{(2I+1)(2I+3)(I+1)}} \bra{I}\hat{Q}_z \ket{I}
+\end{equation}
+
+\section{Reduced Transition Probability}
+Expanding the quadrupole operator $\hat{Q}_{20}$ in the definition of the spectroscopic quadrupole moment $Q_s$ in~\cref{eq: Q_s-comp} we get:
+\begin{align}
+  \hat{Q}_{20} &= \sqrt{\frac{16π}{5}} ∫ \mathrm{d}^3r ρ(\vec{r})r^2Y_{20}(θ,ϕ) = \sqrt{\frac{16π}{5}} \mathcal{M}(E2) \\
+  Q_s(I) &= \sqrt{\frac{16π}{5}} \frac{\bra{I I 2 0}\ket{II}}{\sqrt{2I+1}} \bra{I}\mathcal{M}(E 2)\ket{I}
+\end{align}
+The reduced matrix element, $B(E2)$, describes the $E2$ transition probability between initial and final states of angular momentum (off-diagonal elements) and the electromagnetic moment (diagonal elements). It does not depend on the orientation of the nucleus.
+\begin{equation}\label{eq: B(E2)}
+  B(E2; I_i → I_f) =  \frac{\left|\bra{I_f}\mathcal{M}(E2)\ket{I_i}\right|^2}{2I_i + 1}
+\end{equation}
+The $B(E2)$ value is an essential observable as it relates to information about the wavefunction of the initial and final state, related to deformation, lifetimes of excited states and can be compared to theoretical calculations. Although $\left|\bra{I_{f}}\mathcal{M}(E2)\ket{I_{i}}\right|^2 = \left|\bra{I_{i}}\mathcal{M}(E2)\ket{I_{f}}\right|^2$, the $B(E2)$ value is not symmetric as it depends on the initial state angular momentum in the denominator of~\cref{eq: B(E2)}. This is illustrated in~\cref{fig: BE2}, in which there are more states which can be excited to than decayed to. Stated in terms of the $B(E2)$ values below:
+\begin{equation}
+  B(E2; 0^{+} → 2^{+}) = 5B(E2; 2^{+} → 0^{+})
+\end{equation}
+This obeys Fermi's golden rule of the transition probability $T_{i → f}$ being proportional to the number of states, $ρ(E)$ at the final energy:
+\begin{equation}
+  T_{i → f} = \frac{2π}{ℏ} \left|\bra{ψ_f}H\ket{ψ_i}\right|^2 ρ(E)
+\end{equation}
+\begin{figure}[ht!]
+\centering
+\includegraphics[width = .75\textwidth]{BE2.png}
+\caption{Illustration in the asymmetry of the transition probabilities, as there are five times the number of states which can be excited compared to decayed to.}
+\label{fig: BE2}
+\end{figure}
+\FloatBarrier
+
+\subsection{Generalized to Other Multipolarities}
+Electric multipole: 
+\begin{equation}
+  \mathcal{M}(Eλ,μ) = ∫ \mathrm{d}^3r ρ(\vec{r})r^λY_{λμ}(θ,ϕ)
+\end{equation}
+Magnetic multipole:
+\begin{equation}
+  \mathcal{M}(Mλ,μ) = -\frac{1}{c(λ+1)} ∫ \mathrm{d}^3r \vec{J}(\vec{r}) ⋅ \left(\vec{r} × \vec{∇} \right) r^λY_{λμ}(θ,ϕ)
+\end{equation}
+The diagonal elements give the electromagnetic moments, while the off-diagonal elements give the transition probabilities.
+
+\subsection{Transitions and Selection Rules}
+In~\cref{fig: transition_examples} we have multiple possible transition examples from an initial state $I_i = 2^{+}$ to a final state $I_f = 1^{+}$. 
+
+In~\cref{fig: selection_rules} we have the allowed transitions depending on change in angular momentum and parity. Higher multipolarities can also change angular momentum by a lower amount than shown in~\cref{fig: selection_rules}, but they are much less likely to occur than a lower polarity transition. In the example shown in~\cref{fig: transition_examples} we can both have $M1$ and $M2$, but the $M1$ transition is much more likely to occur. The $E2$ transition is more likely than both of them. Large changes in angular momentum are less likely to occur, as they require a high multipolarity. Transition probability is therefore closely connected to the lifetime of a state, as if only an extremely rare process can make the transition, the lifetime will be long.
+
+Importantly, there is no $γ$ transition in the case of $0^{+} → 0^{+}$, because a $γ$ ray must carry angular momentum. These transitions occur through internal conversion (\cref{sec: internal_conversion}) and internal pair creation.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{transition_examples.png}
+\caption{}
+\label{fig: transition_examples}
+\end{figure}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{selection_rules.png}
+\caption{}
+\label{fig: selection_rules}
+\end{figure}
+\FloatBarrier
+
+\section{Weisskopf Units}
+The transition probability $T$ for a transition from an initial state $\ket{i}$ to a final state $\ket{j}$, emitting a photon of multipolarity $σ ∈ \left\{E, M\right\}$ and $λ$ with energy $E_γ$, is given by:
+\begin{equation}
+  T_{i → f}(σλ) = \frac{8π(λ+1)}{λℏ[(2λ+1)!!]^2} \left(\frac{E_γ}{ℏc}\right)^{2λ+1} B(σλ; I_i → I_f)
+\end{equation}
+The reduced transition probability is as shown in~\cref{eq: B(E2)}. It is independent of spin orientation and transition energy. The most essential part is the probability of transition being proportional to the photon energy to the power of $2λ + 1$ as shown below: 
+\begin{align}
+    \Aboxed{T_{i \to f}(\sigma\lambda) &\;\propto E_{\gamma}^{2\lambda+1}B(\sigma\lambda)} \\
+  T_{i \to f}(M1) &\;\propto E_{\gamma}^{3}B(M1) \\
+  T_{i \to f}(E2) &\;\propto E_{\gamma}^{5}B(E2)
+\end{align}
+ 
+\subsection{Weisskopf Estimates}
+Assuming nucleons are point charges with a magnetic moment, Weisskopf estimated the single-particle $B(σλ)$ values to be: 
+\begin{align}
+  &B_{W}(Eλ) = \frac{e^2}{4π} \left(\frac{3}{λ+4}\right)^3 \left(R_0A^{1/3}\right)^{2λ}\\
+  &B_{W}(Mλ) = \frac{10μ_{N}^2}{4π} \left(\frac{3}{λ+3}\right)^3 \left(R_0A^{1/3}\right)^{2(λ-1)} 
+\end{align}
+This results in the following values:
+\begin{align*}
+  B_{W}(E1) &= 6.45 ⋅ 10^{-2}A^{2/3}\ e^2\text{fm}^2 &&& B_{W}(M1) &= 1.79\ μ_{N}^2 \\
+  B_{W}(E2) &= 5.94 ⋅ 10^{-2}A^{4/3}\ e^2\text{fm}^4 &&& B_{W}(M2) &= 1.65 A^{2/3}\ μ_{N}^2 \text{fm}^2 \\
+  B_{W}(E3) &= 5.94 ⋅ 10^{-2}A^{2}\ e^2\text{fm}^6 &&& B_{W}(M3) &= 1.65 A^{4/3}\ μ_{N}^2 \text{fm}^4 \\
+  B_{W}(E4) &= 6.29 ⋅ 10^{-2}A^{8/3}\ e^2\text{fm}^8 &&& B_{W}(M4) &= 1.75 A^{2}\ μ_{N}^2 \text{fm}^6
+\end{align*}
+
+For a given mass number $A = 100$, we plot the Weisskopf estimates for increasing $γ$ energies, as shown in~\cref{fig: WE}. We observe a clear preference for lower-multipolarity transitions. At sufficiently high energies, the higher multipolarities catch up (outside the figure). Normalizing the measured $B(σλ)$ values to the corresponding Weisskopf estimates gives the reduced transition probability in Weisskopf units. In~\cref{fig: WE_exp_comp}, we compare the measured $B(E2)$ values with the Weisskopf estimates for increasing mass number $A$. In open-shell nuclei, we observe much higher transition probabilities than the Weisskopf estimates, implying collective excitation rather than the single-particle excitation originally assumed by Weisskopf.
+\begin{minipage}[t]{0.5\textwidth}\vspace{0cm}
+\centering
+\includegraphics[width=\linewidth]{WE.png}
+\captionof{figure}{}
+\label{fig: WE}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\textwidth}\vspace{.5cm}
+\centering
+\includegraphics[width=\linewidth]{WE_exp_comp.png}
+\captionof{figure}{}
+\label{fig: WE_exp_comp}
+\end{minipage}
+
+\section{Internal Conversion}\label{sec: internal_conversion}
+Internal conversion is a de-excitation process which competes with $γ$ emission. The electron is directly kicked out by the nucleus, not by emitting a $γ$ ray which then kicks the electron out. The electron is usually from the inner shells $K$, $L$ or in some cases $M$ as shown in~\cref{subfig: internal_conversion}. The closer to the nucleus the electron is, the higher likelihood it has of being kicked out. This explains the preference of kicking out electrons in the inner shells. After being kicked out, the electron leaves a hole in the shell which is filled by an electron from a higher shell. This electron emits an X-ray as shown in~\cref{subfig: internal_conversion_xray}
+\begin{figure}[h!]
+  \centering
+  \begin{subfigure}{.49\textwidth}
+    \centering
+    \includegraphics[width = \textwidth]{internal_conversion.png}
+    \caption{}
+    \label{subfig: internal_conversion}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{.49\textwidth}
+    \includegraphics[width = \textwidth]{internal_conversion_xray.png}
+    \caption{}
+    \label{subfig: internal_conversion_xray}
+  \end{subfigure}
+  \hfill
+  \caption{}
+  \label{fig: internal_conversion}
+\end{figure}
+
+The kinetic energy of the electron, $E_e$, is given by~\cref{eq: electron_energy}. Here, $E_{γ}$ is the energy of the competing $γ$ transition, and $B_e$ is the electron's binding energy in its shell. The energy and probability vary among the shells $K$, $L$, and $M$.
+\begin{equation}\label{eq: electron_energy}
+  E_e = E_{γ} - B_e
+\end{equation}
+
+The lifetime of an excited state $τ$ is inversely proportional to the total transition probability $T_{\text{tot}}$, which is the sum of all the possible transition probabilities $T_i$ from the initial state to all possible final states. If we consider the emission of a single $γ$ ray competing with the internal conversion of a single electron we get the following total transition probability:
+\begin{equation}
+ \frac{1}{τ} = T_{\text{tot}} = T_e + T_{γ} = (1+α_{tot})T_{γ}
+\end{equation}
+In which the internal conversion coefficient $α_{tot}$ is simply the ratio of the two transition probabilities:
+\begin{equation}
+  α_{tot} = \frac{T_e}{T_{γ}} = α_K + α_L + α_M + \cdots
+\end{equation}
+
+\subsection{Factors Affecting Internal Conversion}
+Conversion coefficients depend on many factors such as:
+\begin{itemize}
+  \item \textbf{Transition energy}: Lower energy $ → $ Higher Probability
+  \item \textbf{Proton number $Z$}: Larger $Z$ $ → $ Higher probability due to pulling electrons closer
+  \item \textbf{Multipolarity $λ$}: Larger $λ$ $ → $ Higher probability (also differ between E and M) 
+\end{itemize}
+This means that the internal conversion coefficient informs us about the multipolarity of transitions. \Cref{fig: internal_conversion_coeff} shows the wide range of values these coefficients can have. The discontinuities arise because, as the transition energy increases, electrons in progressively lower shells can be ejected once their binding energies are overcome. Note that electrons in shells closer to the nucleus have a higher chance of being ejected, but their binding energies are also higher, so they require higher excitation energies.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .8\textwidth]{internal_conversion_coeff.png}
+\caption{$B_{K} = 142$ keV, $B_{L_{1}} = 27.6$ keV}
+\label{fig: internal_conversion_coeff}
+\end{figure}
+
+\clearpage
+\subsection{Example}
+Consider the decay of $\ce{^{207}Bi}$ into $\ce{^{207}Pb}$. The $K$ shell and the next shell, $L$, have binding energies of $88$ and $16$ keV, respectively. In~\cref{subfig: Pb_decay_scheme}, we observe the $E2$ transition $5/2^{+} → 1/2^{-}$ at 570 keV and the $M4$ transition $13/2^{+} → 5/2^{-}$ at 1064 keV. The internal-conversion electron spectrum is shown in~\cref{subfig: electron_spectrum}.
+
+The first two peaks from the left correspond to the energies that would have been emitted by an $E2$ $γ$ ray of 570 keV. Using~\cref{eq: electron_energy}, we subtract the binding energies for electrons in the $K$ and $L$ shells to explain both peaks.
+
+The second pair of peaks corresponds to the energy that would have been emitted by an $M2$ $γ$ ray of 1064 keV. Subtracting the binding energy as before gives the observed peaks.
+
+The higher count for the $K$ shell than for the $L$ shell is due to its proximity to the nucleus and to its being above the required energy threshold. The second pair of peaks has a higher count because the conversion coefficient is higher for $M4$ transitions than for $E2$ transitions ($0.1256$ and $0.0216$, respectively). The relative peak counts are not proportional to these coefficients because 84\% of $\ce{^{207}Bi}$ decays populate the $13/2^{+}$ state, which then feeds into the $5/2^{-}$ state.
+\begin{figure}[h!]
+  \centering
+  \begin{subfigure}{.6\textwidth}
+    \centering
+    \includegraphics[width = \textwidth]{electron_spectrum.png}
+    \caption{Electron spectrum}
+    \label{subfig: electron_spectrum}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{.35\textwidth}
+    \includegraphics[width = \textwidth]{Pb_decay_scheme.png}
+    \caption{}
+    \label{subfig: Pb_decay_scheme}
+  \end{subfigure}
+  \hfill
+  \caption{}
+  \label{fig: internal_conversion_example}
+\end{figure}
+
+\section{Excitation Energy and Transition Probabilities}
+\paragraph{Magic Nuclei: }
+High first-lying excited $2^{+}$ states with low excitation probability
+\paragraph{Open-shell Nuclei: }
+Low first-lying excited $2^{+}$ states with high excitation probability. 
+
+This is shown in~\cref{fig: BE2_vs_E2} and has resulted in Grodzins rule in~\cref{eq: grodzins}. With a closed shell it takes a large amount of energy to break a pair making the transition probability small. With an open shell it is easy, and we therefore see the lower energy of the first $2^{+}$ state, with enhanced $B(E2)$ values due to more collective excitation. 
+\begin{equation}\label{eq: grodzins}
+  B(E2;0^{+} → 2^{+}) = \frac{2.57Z^2A^{-2/3}}{E(2^{+})}
+\end{equation}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .8\textwidth]{BE2_vs_E2.png}
+\caption{}
+\label{fig: BE2_vs_E2}
+\end{figure}
+
+
+\section{Shape Coexistence \& $E0$ Transitions}
+For two $0^{+}$ states with different deformation we can have mixing between them with two eigenstates shown in~\cref{fig: shape_coexistence}:
+\begin{align}
+  \textcolor{purple}{\left|0^{+}_i\right>} &= \phantom{-}a \textcolor{red}{\left|0^{+}_1\right>} + b \textcolor{blue}{\left|0^{+}_2\right>} \\
+  \textcolor{purple}{\left|0^{+}_f\right>} &= -b \textcolor{red}{\left|0^{+}_1\right>} + a \textcolor{blue}{\left|0^{+}_2\right>}
+\end{align}
+We get the following density matrix for the transition between the two states: 
+\begin{equation}
+  ρ(E0; 0^{+}_i → 0^{+}_f) = \frac{1}{eR^2} \left[ ab \textcolor{blue}{\left<0^{+}_2\right|}M(E0)\textcolor{blue}{\left|0^{+}_2\right>} - \textcolor{red}{\left<0^{+}_1\right|}M(E0)\textcolor{red}{\left|0^{+}_1\right>}  + \left(a^2 - b^2\right) \underbrace{\textcolor{blue}{\left<0^{+}_2\right|}M(E0)\textcolor{red}{\left|0^{+}_1\right>}}_{≈ 0\text{: No overlap}}\right]
+\end{equation}
+If there is no mixing, then either $a$ or $b$ is 0, meaning $ab = 0$, making $ρ(E0; 0^{+}_i → 0^{+}_f) = 0$. Thus, there must be mixing for any $E0$ transition to occur. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .4\textwidth]{shape_coexistence.png}
+\caption{}
+\label{fig: shape_coexistence}
+\end{figure}
+
+\section{Collective Vibrations}
+Using~\cref{eq: time_dependent_deformation}, we can model vibrations by making the nuclear shape oscillate over time. For quadrupole vibrations, the creation and annihilation operators are $b^{†}_{2μ}$ and $b_{2μ}$, and the Hamiltonian and energy for an $N$-phonon state are:
+\begin{equation}
+  H = ℏω ∑_{μ = -2}^{2} \left(b^{†}_{2μ}b_{2μ} + \frac{1}{2}\right)  \quad , \quad E_{N} = ℏω \left(N + \frac{5}{2}\right)
+\end{equation}
+A quadrupole phonon has multipolarity $λ$ and carries $I^{π} = 2^{+}$. For comparison, an octupole would carry $I^{π} = 3^{-}$. 
+
+\subsection{Excitation and Coupling}
+As both phonons can couple their angular momenta together, we get different possible states depending on the number of phonons. For two phonons, this is shown in~\cref{fig: phonon_coupling_scheme}, resulting in only total angular momentum $0^{+},2^{+},4^{+}$. For three phonons we get $0^{+},2^{+}, 3^{+}, 4^{+} \& 6^{+}$. As bosons they can all have the same energy. Adding more phonons simply increases the energy linearly by $ℏω$ shown in~\cref{fig: phonon_energy_levels}. Transitioning from one state to another we can only create or destroy one phonon at a time, and at most change angular momentum by 2, as shown in~\cref{fig: phonon_decay_scheme}. 
+
+
+\noindent
+\begin{minipage}[t]{0.3\textwidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth]{phonon_coupling_scheme.png}
+  \captionof{figure}{}
+  \label{fig: phonon_coupling_scheme}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth]{phonon_energy_levels.png}
+  \captionof{figure}{}
+  \label{fig: phonon_energy_levels}
+
+  \vspace{0.5cm}
+  \includegraphics[width=\linewidth]{phonon_decay_scheme.png}
+  \captionof{figure}{}
+  \label{fig: phonon_decay_scheme}
+\end{minipage}
+
+
+\subsection{Evidence of Vibrational Bands}
+\begin{minipage}[t]{0.65\textwidth}
+\vspace{0cm}
+When looking for possible phonon excitations, we expect a constant increase in energy from $0^{+}$ to $2^{+}$, followed by a triplet of states near twice the energy of the $2^{+}$ state. In the left band in~\cref{fig: Cd144_level_scheme}, we observe this pattern. In the band on the right, we see evidence of shape coexistence: the rotational band (\cref{sec: collective_rotations}) undergoes a $0^{+} → 0^{+}$ $E0$ transition.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{Cd144_level_scheme.png}
+\captionof{figure}{}
+\label{fig: Cd144_level_scheme}
+\end{minipage}
+
+\section{Collective Rotations}\label{sec: collective_rotations}
+We employ~\cref{eq: time_dependent_deformation} to describe the rotating shape. When turned into a quantum mechanical operator $\hat{R}_n$ rotating about a unit vector $\vec{n}$ with angle $α$ we get the following:
+\begin{equation}
+  \hat{R}_n(α) = \exp\left(- \frac{i}{ℏ}α \vec{n} ⋅ \vec{J}\right)
+\end{equation}
+The moment of inertia $\mathfrak{I}$ about an $κ$-axis is given by:
+\begin{equation}
+  \mathfrak{J}_{κ} = 4Bβ^2\sin^2\left(γ - \frac{κ_2π}{3}\right)
+\end{equation}
+If $β = 0$ the nucleus is spherical and cannot rotate. If $γ = 0$ then $\mathfrak{I}_{1} = \mathfrak{I}_{2}$, while the symmetry axis has moment of inertia $\mathfrak{I}_{3} = 0$. To rotate, one needs asymmetry. 
+
+The nucleus's energy depends on both its kinetic and potential energies, which depend on its shape. If the nucleus is spherical, it behaves as a harmonic vibrator (\cref{subfig: harmonic_vibrator}). If it is "$γ$-soft", meaning its potential is broad in the $γ$ direction, it behaves as a $γ$-soft vibrator (\cref{subfig: gamma_soft_vib}). If its potential is steep in the $γ$ direction but it has a nonzero $β$, it behaves as a rotor (\cref{subfig: rotator}).
+\begin{figure}[h!]
+  \centering
+  \begin{subfigure}{.3\textwidth}
+    \centering
+    \includegraphics[width = \textwidth]{harmonic_vibrator.png}
+    \caption{Harmonic vibrator}
+    \label{subfig: harmonic_vibrator}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{.3\textwidth}
+    \centering
+    \includegraphics[width = \textwidth]{gamma_soft_vib.png}
+    \caption{$γ$-soft vibrator}
+    \label{subfig: gamma_soft_vib}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{.3\textwidth}
+    \centering
+    \includegraphics[width = \textwidth]{rotator.png}
+    \caption{Prolate rotor}
+    \label{subfig: rotator}
+  \end{subfigure}
+  \caption{}
+  \label{fig: modes_of_excitation}
+\end{figure}
+
+\section{Moment of Inertia}
+The moment of inertia of a rigid body is much larger than that of a body that allows its interior to flow, as illustrated by the difference between a boiled and a raw egg. Comparing the moments of inertia of a rigid body and a body that allows irrotational flow, as shown in~\cref{fig: rigid_vs_non-rigid_body}, we obtain two different formulas:
+\begin{align}
+  \mathfrak{I}_{κ}^{\text{rig}} &= \frac{2}{5}mAR^2 \left(1 - \sqrt{\frac{5}{4π}}β\cos\left(γ - κ \frac{2π}{3}\right)\right)\label{eq: I_rigid} \\
+  \mathfrak{I}_{κ}^{\text{irrot}} &= \frac{2}{5}mAR^2 β^2\sin^2\left(γ - κ \frac{2π}{3}\right)\label{eq: I_irrot}
+\end{align}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .5\textwidth]{rigid_vs_non-rigid_body.png}
+\caption{}
+\label{fig: rigid_vs_non-rigid_body}
+\end{figure}
+
+
+\subsection{Example: $\ce{^{168}Er}$}
+If the shape of the nucleus stays constant as it rotates, its moment of inertia should also remain constant.
+\begin{equation}\label{eq: I_constant}
+  E_{\text{rot}} = \frac{ℏ^2I(I+1)}{2 \mathfrak{I}_1}  \quad , \quad \mathfrak{I}_1(I) = \frac{ℏ^2I(I+1)}{2E(I)}
+\end{equation}
+Looking at the level scheme of $\ce{^{168}Er}$ in~\cref{fig: Er168_rotational_band} we see the first $2^{+}$ state being very low, meaning we expect collective behavior. Its moment of inertia increases slightly as its angular momentum increases. Using the formula for moment of inertia in~\cref{eq: I_constant}, and comparing it to the values from assuming it is either rigid~\cref{eq: I_rigid} or allows irrotational flow~\cref{eq: I_irrot}, we get the following, showing that the nucleus is neither rigid or irrotational: 
+\begin{equation}
+  \mathfrak{I}_{1}^{_{\text{irrot}}} = 5.7 \frac{ℏ^2}{_{\text{MeV}}} < \mathfrak{I}_{1}^{\text{exp}} = 37.5 \frac{ℏ^2}{\text{MeV}} < \mathfrak{I}_{1}^{_{\text{rig}}} = 77 \frac{ℏ^2}{_{\text{MeV}}}
+\end{equation}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .5\textwidth]{Er168_rotational_band.png}
+\caption{}
+\label{fig: Er168_rotational_band}
+\end{figure}
+
+\subsection{Rotational Bands}
+Because the energy follows~\cref{eq: I_constant}, it increases quadratically with angular momentum. Thus, the energy differences between levels increase linearly, as shown in~\cref{eq: rot_band_diff}, giving rise to spectra such as those in~\cref{fig: rotational_spectra}. Rotational nuclei should have a ratio of 3.3 between the energies of the first $4^{+}$ and $2^{+}$ states, as shown in~\cref{fig: E4_E2_ratio_nuclear_chart}.
+\begin{equation}\label{eq: rot_band_diff}
+  E_{γ} = E(I) - E(I-2) = \frac{ℏ^2I(I+1)}{2 \mathfrak{I}_1} - \frac{ℏ^2(I-2)(I-1)}{2 \mathfrak{I}_1} = \frac{ℏ^2}{\mathfrak{I}_1}(2I - 1)
+\end{equation}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .5\textwidth]{rotational_spectra.png}
+\caption{}
+\label{fig: rotational_spectra}
+\end{figure}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{E4_E2_ratio_nuclear_chart.png}
+\caption{}
+\label{fig: E4_E2_ratio_nuclear_chart}
+\end{figure}
+
+\section{Rotation with Vibration}
+The nucleus can vibrate as it rotates given a number of $β$ and $γ$ phonons, $n_{β}$ and $n_{γ}$ respectively, which are visualized in~\cref{fig: beta_gamma_vibration}. The nucleus is described by its wavefunction $\left|ψ_{IM}\right\rangle$ in~\cref{eq: wavefunc_factored}, which is factored into a \textcolor{blue}{vibrational}, \textcolor{red}{rotational} and \textcolor{ForestGreen}{intrinsic} part. $I$ is the angular momentum while $M$ and $K$ is the projection of the angular momentum to the lab and intrinsic frame respectively, as shown in~\cref{fig: angular_momentum_projections}. The energy of the nucleus is given~\cref{eq: beta_gamma_vib_energy}:
+\begin{equation}\label{eq: wavefunc_factored}
+  \left|ψ_{IM}\right> = ∑_{K}^{} \textcolor{blue}{g_{K}(β,γ)}\textcolor{red}{\left|IMK\right>}\textcolor{ForestGreen}{χ_{K}}
+\end{equation}
+\begin{equation}\label{eq: beta_gamma_vib_energy}
+  E_{n_{β},n_{γ}}(I) = \underbrace{ ℏω_{β}\left(n_{β} + \frac{1}{2}\right)}_{β \text{-vib. contribution}} +  \underbrace{ℏω_{γ}\left(2n_{γ} + 1\right)}_{γ \text{-vib. contribution}} + \underbrace{\frac{ℏ^2}{2\mathfrak{I}} \left(I(I+1) - K^2\right)}_{\text{Kinetic energy contribution}}
+\end{equation}
+
+\begin{minipage}[t]{0.6\textwidth}
+  \vspace{0cm}
+  \centering
+  \begin{tikzpicture}[scale=1.5, every node/.style={font=\large}]
+    \coordinate (O) at (0,0);
+    \coordinate (Iend) at (.6,2);
+    \coordinate (Kend) at (1.25,1.25);
+    \coordinate (Mend) at (0,2);
+
+    \begin{scope}[rotate=45]
+      \filldraw[fill=blue!8, draw=blue!60!black, line width=0.8pt]
+        (0,0) ellipse (1.25 and 0.5);
+    \end{scope}
+
+    \draw[densely dashed, gray] (-1.45,-1.45) -- (1.75,1.75)
+      node[above right, black] {symmetry (3) axis};
+    \draw[->, gray] (0,-1) -- (0,2.5)
+      node[above, black] {$z$};
+
+    \draw[densely dotted, gray] (Iend) -- (Kend);
+    \draw[densely dotted, gray] (Iend) -- (Mend);
+    \draw[->, thick, teal!70!black] (O) -- (Kend)
+      node[pos=0.75, above left] {$K$};
+    \draw[->, thick, orange!85!black] (O) -- (Mend)
+      node[pos=0.74, left] {$M$};
+    \draw[->, very thick, red!75!black] (O) -- (Iend)
+      node[above left] {$\vec{I}$};
+  \end{tikzpicture}
+  \captionof{figure}{Projections of the angular momentum $\vec{I}$ onto the symmetry axis ($K$) and the laboratory $z$-axis ($M$).}
+  \label{fig: angular_momentum_projections}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\vspace{0cm}
+\centering
+\includegraphics[width = \textwidth]{beta_gamma_vibration.png}
+\captionof{figure}{}
+\label{fig: beta_gamma_vibration}
+\end{minipage}
+
+\subsection{Symmetries}
+Rotating our wavefunction around the 1 and 2-axis we get the following: 
+\begin{align}
+  \hat{R}_1(π) \left|IMK\right> &= (-1)^{I} \left|IM,-K\right> &&⇒ g_{K}(β,γ) = (-1)^{I}g_{-K}(β,γ)\label{eq: R_1_rot} \\
+  \hat{R}_2(π) \left|IMK\right> &= (-1)^{I-K} \left|IM,-K\right> &&⇒ g_K(β,γ) = (-1)^{I - K}g_{-K}(β,γ)\label{eq: R_2_rot}
+\end{align}
+
+\paragraph{Case: $K = 0$}
+
+As $K = 0$, we get:
+\begin{equation}
+  \hat{R}_1(π) \left|IM0\right> = (-1)^{I} \left|IM0\right> = \left|IM0\right>
+\end{equation}
+meaning we have $180^∘$ symmetry. If that is the case then the vibrational part must also be symmetric under $180^∘$ rotation, which is only true if $I$ is even. 
+\begin{equation}
+\hat{R}_1(π) \left|ψ_{IM}\right> ⇒ g_{0}(β,γ) = (-1)^{I}g_{0}(β,γ)
+\end{equation}
+Rotation around the 2-axis is:
+\begin{equation}
+  \hat{R}_2 \left|ψ_{IM}\right> = \left|ψ_{IM}\right> ⇒ g_0(β,γ) = (-1)^{I - 0}g_{0}(β,γ)
+\end{equation}
+Which also needs $K$ to be even to hold. 
+
+\paragraph{Case: $K ≠ 0$}
+
+The intrinsic wavefunction is equivalent for $K$ and $-K$, making it a superposition of both: 
+\begin{equation}
+  \left|Ψ^{I}_{MK}\right> = g_{K}(β,γ) \frac{1}{\sqrt{2}}\left(\left|IMK\right>χ_{K} + (-1)^{I}\left|IMK\right>χ_{-K} \right)
+\end{equation}
+$I$ must be $≥ K$ with odd values allowed, but $K$ can only be even. 
+
+
+\begin{figure}[h!]
+  \begin{center}
+  \begin{tikzpicture}[scale=2, every node/.style={font=\large}]
+    \coordinate (O) at (0,0);
+    \coordinate (IendRight) at (.6,1);
+    \coordinate (IendLeft) at (-.6,1);
+    \coordinate (KendRight) at (.6,0);
+    \coordinate (KendLeft) at (-.6,0);
+
+    \filldraw[fill=blue!8, draw=blue!60!black, line width=0.8pt]
+      (0,0) ellipse (1.25 and 0.5);
+
+    \draw[densely dashed, gray] (-1.75,0) -- (1.75,0)
+      node[above right, black] {symmetry (3) axis};
+
+    \draw[densely dotted, gray] (IendRight) -- (KendRight);
+    \draw[densely dotted, gray] (IendLeft) -- (KendLeft);
+    \draw[->, thick, teal!70!black] (O) -- (KendRight)
+      node[pos=0.75, below] {$K$};
+    \draw[->, thick, teal!70!black] (O) -- (KendLeft)
+      node[pos=0.75, below] {$-K$};
+    \draw[->, very thick, red!75!black] (O) -- (IendRight)
+      node[above right] {$\vec{I}$};
+    \draw[->, very thick, red!75!black] (O) -- (IendLeft)
+      node[above left] {$\vec{I}$};
+  \end{tikzpicture}
+\end{center}
+\caption{Angular-momentum projections $K$ and $-K$ onto the horizontal symmetry axis.}
+\label{fig: angular_momentum_projections_pmK}
+\end{figure}
+
+
+\subsection{Band Structure}
+The band structure for rotation with different number of $β$ and $γ$ nodes and $K$ projections. Energies are given by~\cref{eq: beta_gamma_vib_energy}, are shown in~\cref{fig: vib_and_rot_bandstructure}. When $K ≠ 0$ it must be even and have $I ≥ K$ with both even and odd spins $I$, due to the symmetry of the rotation operators~\cref{eq: R_1_rot,eq: R_2_rot}. 
+
+In the groundstate band we see the regular rotational spacing of levels as usual with only even values for $I$
+
+In the $β$-vibrational band and the third $γ$-vibrational band we have $K = 0$, meaning only even spins with the same quadratic spacing as usual. As $K = 0$, we see the first $0^{+}$ state being shifted up in energy due to $β$ or $γ$ vibration contributions. 
+
+In the first and second $γ$-vibrational band we only have even non-zero values for $K$, with $I$ always being greater or equal to $K$. That is why the second band starts higher up. They both allow for non-even angular momentum, $I$. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .75\textwidth]{vib_and_rot_bandstructure.png}
+\caption{}
+\label{fig: vib_and_rot_bandstructure}
+\end{figure}
+\FloatBarrier
+
+\section{Transition Rates and Energy Ratios}
+\begin{equation}\label{eq: energy_ratio}
+  R_{E42} = \frac{E(4^{+})}{E(2^{+})}
+\end{equation}
+\begin{equation}\label{eq: trans_ratio}
+  R_{B42} = \frac{B(E2;4^{+} → 2^{+})}{B(E2;2^{+} → 0^{+})}
+\end{equation}
+
+\subsection{Vibrational}
+\begin{equation}\label{eq: vib_ratios}
+  R_{E42} = 2 \quad , \quad  R_{B42} = 2
+\end{equation}
+
+\subsection{Rotational}
+\begin{equation}\label{eq: rot_ratios}
+  R_{E42} = 3.33 \quad , \quad  R_{B42} = 1.43
+\end{equation}
+
+\subsection{$γ$-soft Vibration}
+\begin{equation}\label{eq: gamma-soft_ratios}
+  R_{E42} = 2.5 \quad , \quad  R_{B42} = 1.43
+\end{equation}
+
+
+\section{Shape Transitions}
+As we add neutrons to an isotope, we expect to see some change in its potential and level scheme. 
+
+\subsection{Example: $\ce{^{144-154}Sm}$}
+In~\cref{fig: Sm_shape_transition}, we observe the energy ratio, $R_{E42}$ (\cref{eq: energy_ratio}) rising for each neutron we add from 1.32 to 3.25 marking the transition from non-collective to vibrational~\cref{eq: vib_ratios} to rotational~\cref{eq: rot_ratios}. The $R_{B42}$ (\cref{eq: trans_ratio}) rising from 12 W.u., to 176 shows the transition from single-particle to collective excitations (rotational and vibrational)
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{Sm_shape_transition.png}
+\caption{}
+\label{fig: Sm_shape_transition}
+\end{figure}
+
+\subsection{Example: $\ce{^{184-192}Os}$}
+In~\cref{fig: Os_shape_transition}, we observe the ground-state band to increase in energy, and the $γ$-band decreasing in energy, as we add more neutrons. The $γ$ band comes down as the potential becomes more $γ$-soft, making it easier to vibrate, lowering the energy. The ground-state band comes up due to the moment of inertia decreasing (\cref{eq: beta_gamma_vib_energy}), meaning we have less deformation. 
+Instead of being an axial rotor, the nucleus becomes a $γ$-soft vibrator, or maybe a triaxial rotor. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{Os_shape_transition.png}
+\caption{}
+\label{fig: Os_shape_transition}
+\end{figure}
+
+
+\section{Rigid Triaxial Rotor}
+Using the same moment of inertia $\mathfrak{I}_{κ}$ as shown in~\cref{eq: I_irrot}, we get energy contributions from all the axis (\cref{eq: triaxial_H}), as we no longer have any symmetries. 
+
+In~\cref{fig: triaxial_moment_of_inertia} we see how each moment of inertia changes as we increase the $γ$ parameter. To see if a nucleus is a triaxial rotor, we can check compare the ratio of the first two $2^{+}$ states. The ratio between the spectroscopic and intrinsic quadrupole moment is expected to go from a negative ratio to 0, as at $30^∘$ the nucleus is in-between being prolate and oblate. Tabulated in~\cref{fig: triaxial_ratios_table} we observe the  converge from $∞$ to 2 as $γ$ goes from 0 to $30^∘$. The evolution of all the levels can be seen in~\cref{fig: triaxial_ratios_plot}. 
+
+By measuring the spectroscopic quadrupole moment $Q_s$, energy ratio $R_{E42}$~\cref{eq: energy_ratio} and the intrinsic quadrupole moment $Q'_0$ from its relation in~\cref{eq: BE2_Q0'}, we can place a nucleus in~\cref{fig: QsQ0_E22E21}.
+\begin{equation}\label{eq: triaxial_H}
+  \hat{H}_{\text{rot}} = \frac{\hat{I}^2_{1}}{2\mathfrak{I}_1} + \frac{\hat{I}^2_{2}}{2\mathfrak{I}_2} + \frac{\hat{I}^2_{3}}{2\mathfrak{I}_3}
+\end{equation}
+\begin{equation}\label{eq: BE2_Q0'}
+  B(E2; 2^{+}_1 → 0^{+}_1) = \frac{1}{16π}Q'_{0} \left<2020\right|\!\!\!\left|00\right>^2
+\end{equation}
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[t]{0.3\textwidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width = \linewidth]{triaxial_moment_of_inertia.png}
+  \caption{}
+  \label{fig: triaxial_moment_of_inertia}
+
+  \includegraphics[width = \linewidth]{triaxial_ratios_table.png}
+  \caption{}
+  \label{fig: triaxial_ratios_table}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width = \linewidth]{triaxial_ratios_plot.png}
+  \caption{}
+  \label{fig: triaxial_ratios_plot}
+\end{minipage}\hfill
+\begin{minipage}[t]{.4\textwidth}
+  \vspace{0cm}
+  \centering
+\includegraphics[width = \linewidth]{QsQ0_E22E21.png}
+\caption{}
+\label{fig: QsQ0_E22E21}
+\end{minipage}
+\end{figure}
+
+
+\section{Interacting Boson Model (IBM)}
+Given an even-even nucleus, we can approximate it to be a magic core with valence nucleons. The valence nucleons couple to  pairs (bosons). All pairs have either $L ∈ \left\{0, 2\right\}$. We do not distinguish between protons and neutrons. An example of $N$ valence bosons are:
+\begin{equation}
+  \ce{^{118}_{54}Xe_{64}}: N = N_p + N_n = \frac{54-50}{2} + \frac{64-50}{2} = 2+7 = +  \quad , \quad \text{core}: \ce{^{100}Sn}
+\end{equation}
+We have a core interacting with the valence particles which now are bosons meaning the Pauli principle doesn't apply, making it much simpler. 
+
+\subsection{Creation \& Annihilation Operators}
+For $s$-bosons with $L =0$ we have the operators $s^{†}, s$, while for the $d$-bosons with $L = 2$ and $M = m$ we have the operators $d^{†}, d$. We mix all possible states through the boson operators:
+\begin{equation}
+  b^{†}_{μ} = \begin{pmatrix*}[c]
+   s^{†} \\
+   d^{†}_{-2} \\
+   \vdots \\
+   d^{†}_2 \\
+  \end{pmatrix*}
+\end{equation}
+We can fill our wavefunction with $N$ boson: 
+\begin{equation}
+  \left|ψ\right> = \underbrace{b_{κ}^{†}b_{λ}^{†}b_{μ}^{†}}_{N}\ldots \left|0\right>
+\end{equation}
+With the Hamiltonian:
+\begin{equation}
+  H = ∑_{μ}^{} ε_{μ}b_{μ}^{†}b_{μ} + \frac{1}{2} ∑_{κ,λ,μ,ν}^{} ν_{κλμν} b_{κ}^{†}b_{λ}^{†}b_{μ}b_{ν}
+\end{equation}
+If we fit these parameters to the experimental energies we can solve this numerically. The group $\hat{G}_{μν}$ created with these operators generates the $U(6)$ algebra:
+\begin{equation}
+  \hat{G}_{μν} = b_{μ}^{†}b_{ν} = \left\{s^{†}s,s^{†}d_{m},d_{m}^{†}s,d_{m}^{†}d_{m}\right\}
+\end{equation}
+
+To solve analytically we use the subalgebra $U(5)$, $SU(3)$ and $O(6)$ corresponding to different symmetry groups. They differ in their angular momentum and set of quantum numbers such as the number of $d$-bosons. 
+
+\subsection{Transitional Behavior}
+\subsubsection{X(5) Critical Point Symmetry}
+\noindent
+\begin{minipage}[t]{0.4\textwidth}
+  \vspace{0pt}
+  In the IBM with $χ = - \sqrt{7}/2$ we have a free parameter $ζ$ which can be tuned from 0 to 1. At around 0.5, the IBM model quickly switches from describing a vibrator to a rotor. This is called a critical point as it induces a phase change as shown in~\cref{fig: zeta_phase_change}, as the energy ratio (\cref{eq: energy_ratio}) goes from 2 (typical for vibrator) to 3.33 (typical for rotors)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.59\textwidth}
+  \vspace{0pt}
+  \noindent
+  \begin{minipage}[t]{0.48\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{zeta_phase_change.png}
+    \captionof{figure}{}
+    \label{fig: zeta_phase_change}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{zeta_coexistence.png}
+    \captionof{figure}{Critical point in red, when $ζ = 0.5$ and we get shape coexistence between spherical and prolate shape.}
+    \label{fig: zeta_coexistence}
+  \end{minipage}
+\end{minipage}
+\FloatBarrier
+
+\subsubsection{E(5) Critical Point Symmetry}
+When setting $χ = 0$, tuning $ζ$ from 0 to 1 takes us from a vibrator to a $γ$-soft vibrator. 
+
+\subsection{Extended IBM Symmetry Triangle}
+There is no critical point between a $γ$-soft vibrator and a rotor, as the $γ$-soft vibrator is itself a critical point between a prolate and oblate rotor. The $E(5)$ critical point turns out to be a triple point between spherical, prolate and oblate phases. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{extended_IBM_triangle.png}
+\caption{}
+\label{fig: extended_IBM_triangle}
+\end{figure}
+\FloatBarrier
+
+\clearpage
+\section{Nilsson Model}
+\subsection{Summary of Previous Model}
+\paragraph{Liquid Drop Model}
+\begin{itemize}
+  \item \textcolor{ForestGreen}{Describes total binding energy}
+  \item \textcolor{red}{cannot explain shell effects}
+\end{itemize}
+
+\paragraph{Spherical Shell Model}
+\begin{itemize}
+  \item \textcolor{ForestGreen}{Describes excitation close to magic nuclei}
+  \item \textcolor{red}{No deformation}
+\end{itemize}
+
+\paragraph{Collective Model}
+\begin{itemize}
+  \item \textcolor{ForestGreen}{Explains collective vibration and rotations}
+  \item \textcolor{red}{No explanation of what causes deformation}
+\end{itemize}
+
+\paragraph{Interacting Boson Model}
+\begin{itemize}
+  \item \textcolor{ForestGreen}{Explains collective features through interaction between valence pairs and symmetries}
+  \item \textcolor{red}{Little predictive power due to having to fit parameters}
+  \item \textcolor{red}{Little insight of single-particle properties and shell structure}
+\end{itemize}
+
+\subsection{Lifting the $j$ Degeneracy}
+To solve the issues in the models above, we use the Nilsson Model in which we introduce deformation to the shell model. As of now, all particles with the same $j$ have had the same energy. By deforming the potential we get different energies depending on the projection $Ω$ on the symmetry axis. For a prolate nucleus it will cost more energy to have a large $Ω$, as you are on average further away from the nucleus and the potential is steeper. The opposite is the case for an oblate nucleus, as shown in~\cref{fig: omega_prolate_oblate}. The energy of each orbital increases linearly, as shown in~\cref{fig: omega_energy}.
+
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width = \linewidth]{omega_prolate_oblate.png}
+\captionof{figure}{}
+\label{fig: omega_prolate_oblate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\includegraphics[width = \linewidth]{omega_energy.png}
+\captionof{figure}{}
+\label{fig: omega_energy}
+\end{minipage}
+
+\subsection{Nilsson Quantum Numbers}
+In the Nilsson model we use $\vec{j}$ to refer to single particle angular momentum, while $\vec{R}$ is the collective angular momentum. The total angular momentum is denoted by $\vec{J}$. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{nilsson_quantum_numbers.png}
+\caption{}
+\label{fig: nilsson_quantum_numbers}
+\end{figure}
+
+
+\subsection{Deformed Harmonic Oscillator}
+We now have two different frequencies for our (symmetric) harmonic oscillator: 
+\begin{equation}
+  ω_z = ω_0 \left(1 - \frac{2}{3}ϵ\right) \quad , \quad  ω_\perp = ω_0 \left(1 - \frac{1}{3}ϵ\right)  \quad , \quad ϵ = \frac{ω\perp - ω_z}{ω_0}
+\end{equation}
+With energy:
+\begin{equation}
+  E(N, n_z) = ℏω_0 \left[N + \frac{3}{2} ϵ \left(\frac{1}{3}N - n_z\right)\right]
+\end{equation}
+where $N = n_⟂ + n_z$ being the total number of oscillator quanta. 
+
+This splits the levels of the harmonic oscillator such that we get new degeneracies at superdeformation with a $2:1$ ratio, and hyperdeformation with a $3:1$ ratio, as with all other integer ratios shown in~\cref{fig: deformed_HO_degeneracy}. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .5\textwidth]{deformed_HO_degeneracy.png}
+\caption{}
+\label{fig: deformed_HO_degeneracy}
+\end{figure}
+
+\subsection{Good Quantum Numbers}
+\paragraph{Small Deformation:}
+Is treated as a perturbation, allowing us to use the spherical basis $\left|NljΩ\right>$, even though all $Ω$ are degenerate and has no meaning in the totally spherical case. 
+
+\paragraph{Large Deformation:}
+We cannot use the spherical basis of $\left|NljΩ\right>$, but rather $\left[Nn_{z}Λ\right]Ω^{π}$, which are all described in~\cref{fig: nilsson_quantum_numbers}. We redefine the oscillator quanta $N$ as follows:
+\begin{equation}
+  N = n_x + n_y + n_z = n_{\perp} + n_z = n_z + 2n_{ρ} + \left|Λ\right|
+\end{equation}
+in which $n_{ρ}$ is the number of radial nodes. 
+
+\subsection{The Final Level Scheme}
+Our Hamiltonian is now a sum of a \textcolor{blue}{spherical H.O.}, with a \textcolor{red}{deformed H.O.,} correction and finally the \textcolor{ForestGreen}{spin-orbit splitting}, as seen in~\cref{eq: nilsson_H} below and visualized in~\cref{fig: nilsson_levels}. When we deform the potential, the single particle energies are changed, as shown in~\cref{fig: nilsson_levels_deformed}.
+\begin{equation}\label{eq: nilsson_H}
+  H = \textcolor{blue}{- \frac{ℏ^2}{2m}∇^2 + \frac{mω_0}{2}r^2} \textcolor{red}{\left(1 - 2βY_{20}\right)} - κℏω_0\left(\textcolor{ForestGreen}{2 \vec{l} ⋅ \vec{s}} + μ \left(l^2 - \left<l^2\right>_{N}\right)\right)
+\end{equation}
+
+\begin{minipage}[h!]{0.4\textwidth}
+\centering
+\includegraphics[width = \linewidth]{nilsson_levels.png}
+\captionof{figure}{}
+\label{fig: nilsson_levels}
+\end{minipage}\hfill
+\begin{minipage}[h!]{0.6\textwidth}
+\centering
+\includegraphics[width = \linewidth]{nilsson_levels_deformed.png}
+\captionof{figure}{}
+\label{fig: nilsson_levels_deformed}
+\end{minipage}
+\FloatBarrier
+
+\subsection{Avoided crossings}
+With intermediate deformation, both the spherical and deformed basis $\left|NljΩ\right>$ and $\left[N n_{ρ}Λ\right]Ω^{π}$ will no longer get our Hamiltonian diagonal. Our wavefunction is now mixed over states with equal $Ω^{π}$. Instead of crossing, the off-diagonal matrix elements in the Hamiltonian will repel levels with the same $Ω^{π}$, and switch the their identities as shown in~\cref{fig: avoided_crossings}. In the level scheme of the different orbitals we will see some straight and some bent lines, depending on if they are mixing with nearby orbitals with the same $Ω^{π}$, as shown in~\cref{fig: avoided_crossings_level_scheme} 
+\begin{minipage}[h!]{0.55\textwidth}
+\centering
+\includegraphics[width = \linewidth]{avoided_crossings.png}
+\captionof{figure}{}
+\label{fig: avoided_crossings}
+\end{minipage}\hfill
+\begin{minipage}[h!]{0.45\textwidth}
+\centering
+\includegraphics[width = \linewidth]{avoided_crossings_level_scheme.png}
+\captionof{figure}{}
+\label{fig: avoided_crossings_level_scheme}
+\end{minipage}
+
+
+\subsection{Nilsson-Strutinsky Method}\label{ssec: nilsson_strutinsky_method}
+With known single-particle energies we can calculate the total energy as a function of deformation as well. Combining the deformed-shell model to explain nucleon interaction, and the liquid-drop model to explain the total energy except shell effects, we get a micro-macro description covering both. We therefore combine liquid-drop as a base with Nilsson correction:
+\begin{equation}
+  E = E_{\text{LD}} + E_{\text{NM}} \quad , \quad  E_{NM} = ∑_{i=1}^{A} e_i(δ) - \left<E\right>_{\text{NM}}
+\end{equation}
+If the level density is high around the Fermi-level the average, $\left<E\right>_{\text{NM}},$ is higher than the mean, and $E_{\text{NM}} > 0$ (case b in~\cref{fig: nilsson_strutinsky_mean}). If the level density is low around the fermi level, the average is lower than the mean, and $E_{\text{NM}} < 0$ (case c in~\cref{fig: nilsson_strutinsky_mean}). 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .6\textwidth]{nilsson_strutinsky_mean.png}
+\caption{}
+\label{fig: nilsson_strutinsky_mean}
+\end{figure}
+
+\paragraph{Procedure:}
+\begin{enumerate}
+  \item Calculating the orbital energies as a function of deformation
+  \item Applying the Nilsson-Strutinsky method for the shell correction energy
+  \item Calculating the liquid-drop energy
+  \item Calculate total energy: 
+  \begin{equation}
+    E_{\text{tot}} = E_{\text{LD}} + E_{\text{SH}}(π) + E_{\text{SH}}(ν)
+  \end{equation}
+\end{enumerate}
+The above results in a potential energy surface for each nucleus, as shown in~\cref{fig: Os_shape_transition}. For the entire nuclear chart, we can plot the results based on where we expect to find each nucleus, as shown in~\cref{fig: nuclear_chart_potential}.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{nuclear_chart_potential.png}
+\caption{}
+\label{fig: nuclear_chart_potential}
+\end{figure}
+
+\subsection{Fission Isomers}
+With the shell-corrections applied to the liquid-drop model we can now predict fission isomers which the liquid drop model alone would have missed, as shown in~\cref{fig: fission_isomer}. For higher orders of multipole moments we can make a fission path surface like shown in~\cref{fig: fission_pot_energy_surface}.
+\FloatBarrier
+\begin{minipage}[h!]{0.5\textwidth}
+\centering
+\includegraphics[width = .75\linewidth]{fission_isomer.png}
+\captionof{figure}{}
+\label{fig: fission_isomer}
+\end{minipage}
+\begin{minipage}[h!]{0.5\textwidth}
+\centering
+\includegraphics[width = \linewidth]{fission_pot_energy_surface.png}
+\captionof{figure}{}
+\label{fig: fission_pot_energy_surface}
+\end{minipage}
+
+\section{Particle-Rotor Model}
+This model couples an odd particle to a deformed, rotating even-even core. We use the same quantum numbers as in~\cref{fig: nilsson_quantum_numbers}, but replace $\vec{J}$ with $\vec{I}$. The rotation of the core is given by:
+\begin{equation}
+  R^2 = (I^2 - I^2_{z}) + (j^2 - j_z^2) - δ_{K,1/2} \underbrace{\left(I_{+}j_{-} + I_{+}j_{+}\right)}_{\text{Coriolis interaction}}
+\end{equation}
+The ladder operators act as follows:
+\begin{align}
+  I_{±} \left|IK\right> &= \sqrt{(I \mp K)(I ± K+1)} \left|I,K+1\right> \\
+  j_{±} \left|jΩ\right> &= \sqrt{(j \mp Ω)(j ± Ω+1)} \left|j,Ω+1\right> 
+\end{align}
+As $K$ and $Ω$ are raised and lowered in steps of $±1$, only the states with $K = Ω = ±1/2$ in our wavefunction give initial and final states that can overlap. These are the only cases in which the Coriolis term applies:
+\begin{equation}
+  \left<j,-1/2\right|j_{-}\left|j,1/2\right> = \sqrt{(j + 1/2)(j - 1/2 + 1)} \left<j,-1/2\right|\left|j,-1/2\right> = \left<j,1/2\right|j_{+}\left|j,-1/2\right> = j + 1/2
+\end{equation}
+
+We create new wavefunctions from mixing the spherical Nilsson basis: 
+\begin{align}
+  ϕ_{ν} &= ∑_{Nj}^{} a_{ν} \left|NljΩ\right> \\
+  ϕ_{\bar{ν}} &= ∑_{Nj}^{} (-1)^{j - Ω} a_{ν} \left|Nlj-Ω\right>
+\end{align}
+to derive the decoupling parameter $a$, which is only relevant for $Ω = ±1/2$:
+\begin{equation}
+  \left<ϕ_{ν}\right|j_{+}\left|ϕ_{\bar{ν}}\right> = \left<ϕ_{\bar{ν}}\right|j_{-}\left|ϕ_{ν}\right> = ∑_{Nj}^{} \left(j + \frac{1}{2}\right)(-1)^{j - 1/2} \left|a_{ν}\right|^2 = a
+\end{equation}
+We get the energy as follows:
+\begin{equation}
+  E_{ν}(I) = \left|e_{ν} - λ\right| + \frac{ℏ^2}{2 \mathfrak{I}} \left[I(I+1) - K^2 + δ_{K,1/2}a(-1)^{I + 1/2}(I + 1/2)\right]
+\end{equation}
+When increasing the moment of inertia, we see a decreasing spread in the rotational band. If we increase the decoupling parameter, we see a lifting of the $3/2, 7/2, 9/2 \ \& \ 13/2$ orbitals, while a lowering of the $5/2, 9/2, 11/2 \ \& \ 15/2$. The orbitals can even cross each other, making higher angular momentum more favorable than lower, as shown in~\cref{fig: coupling_param_band}.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{coupling_param_band.png}
+\caption{}
+\label{fig: coupling_param_band}
+\end{figure}
+
+
+\begin{minipage}[t]{.4\textwidth}
+\vspace{-6.3cm}
+\subsection{Example: $\ce{^{165}_{69}Tm}$}
+In~\cref{fig: Tm_rotational_bands} we observe the following rotational bands using the Nilsson orbitals: 
+\begin{enumerate}
+  \item Groundstate: $Ω = 1/2^{+}$
+  \item Particle excitation: $Ω = 7/2^{+}$
+  \item Particle excitation: $Ω = 1/2^{-}$
+  \item Hole excitation: $Ω = 7/2^{-}$
+  \item Particle excitation: $Ω = 5/2^{+}$
+  \item Hole excitation: $Ω = 3/2^{+}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[h!]{.55\textwidth}
+\vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{Tm_rotational_bands.png}
+\captionof{figure}{}
+\label{fig: Tm_rotational_bands}
+\end{minipage}
+
+
+\subsection{Rotation Alignment}
+\begin{minipage}[t]{0.6\textwidth}
+\vspace{-3cm}
+Up until now, we have looked at particle rotation aligned with the deformation axis, called deformation alignment. This is also called strong coupling. The rotational bands that form are strongly coupled, as $Ω$ is constant.
+
+Rotation aligned valence nucleons usually have a high $j$ value, making it energetically favorable to align with the rotation axis. $Ω$ is no longer constant, but the projection $α$ to the rotation axis is, as shown in~\cref{fig: rotation_aligned}. 
+\end{minipage}\hfill
+\begin{minipage}[h!]{0.4\textwidth}
+\vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{rotation_aligned.png}
+\captionof{figure}{}
+\label{fig: rotation_aligned}
+\end{minipage}
+
+Our wavefunction is now a mixture of states with different $Ω$ projections. The Hamiltonian favors aligning the spin of the orbiting particle, $\vec{j}$, with the total angular momentum, $\vec{I}$.
+\begin{equation}\label{eq: rot_aligned_wavefunc}
+  \left|ϕ_{ϕ}\right> = ∑_{Ω}^{} D^{j}_{αΩ} \left(0,\frac{π}{2},0\right) \left|ϕ_{Ω}\right>
+\end{equation}
+\begin{equation}
+  H = H_{\text{sp}} + H_{\text{rot}}  = H_{\text{sp}} + \frac{ℏ^2}{2 \mathfrak{I}}\left(I^2 + j^2 - 2 \underbrace{\vec{I} ⋅ \vec{j}}_{\text{Coriolis}}\right)
+\end{equation}
+The weighting factor for each $\left|ϕ_{Ω}\right>$ favors states with high $j$ and low $Ω$, as seen in~\cref{fig: omega_wavefunction_weights}. The greater the deformation, the more energy it costs to spread the wavefunction in this manner, as shown in~\cref{fig: rot_aligned_wavefunction_spread}.
+
+\begin{minipage}[h!]{0.5\textwidth}
+\centering
+\includegraphics[width = \linewidth]{omega_wavefunction_weights.png}
+\captionof{figure}{}
+\label{fig: omega_wavefunction_weights}
+\end{minipage}\hfill
+\begin{minipage}[h!]{0.5\textwidth}
+\centering
+\includegraphics[width = \linewidth]{rot_aligned_wavefunction_spread.png}
+\captionof{figure}{}
+\label{fig: rot_aligned_wavefunction_spread}
+\end{minipage}
+
+
+\subsubsection{Full Rotational Alignment}
+In the case of $α = I$, we get $180^∘$ symmetry, even with a single odd particle. We therefore get rotational bands with even numbers for $I$, called favored states. The rotational bands are identical to their even-even neighbor plus a constant. In~\cref{fig: fully_rot_aligned} we see the two leftmost bands from $\ce{^{124}Ba}$ and $\ce{^{125}La}$ being very close in energy. Both have even angular momentum, but $\ce{^{125}La}$ is slightly higher in energy. Same goes for all the other pairs of bands. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .8\textwidth]{fully_rot_aligned.png}
+\caption{}
+\label{fig: fully_rot_aligned}
+\end{figure}
+
+\subsection{Rotation vs Deformation Aligned}
+Rotation aligned is favoured when:
+\begin{itemize}
+  \item Deformation is low
+  \item High spin $I$
+  \item High particle spin $j$
+\end{itemize}
+
+Deformation aligned particles give rise to strongly coupled bands with a large projection $Ω$. Rotation aligned particles give rise to decoupled bands with a small projection $Ω$. Orbitals with i small $Ω$ go down in energy as a nucleus becomes more prolate, and up as it becomes more oblate. The opposite is true for large $Ω$ values. We can therefore infer the shape of the nucleus, from whether or not its bands are strongly coupled or not. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{rotation_vs_deformation_aligned.png}
+\caption{}
+\label{fig: rotation_vs_deformation_aligned}
+\end{figure}
+
+\section{Cranking Model}
+\begin{minipage}[t]{0.575\textwidth}
+\vspace{-3.5cm}
+The Cranking model differs from the particle-rotor model in that it is a microscopic description. We now model the system as independent particles moving in an average potential which rotates. It has the following features: 
+\begin{itemize}
+\item Coriolis force breaks time-reversal symmetry, meaning energy depends on motion with or against the rotating core
+\item Rotation mixes states of different $Ω$
+\item The Hamiltonian is invariant under $180^∘$ rotation, we therefore have the signature quantum number $α = ± 1/2$ with $E(Ω) ≠ E(-Ω)$. This splits the Nilsson orbitals as seen  in~\cref{fig: nilsson_splitting}
+\item If $j$ is large and $Ω$ is small, then there is a strong dependence on rotational frequency, as the particle either "swims" with or against the "stream" of other particles. 
+\item Only parity and signature remain as good quantum numbers % What do we mean by this?
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t!]{0.4\textwidth}
+\centering
+\includegraphics[width = \linewidth]{nilsson_splitting.png}
+\captionof{figure}{}
+\label{fig: nilsson_splitting}
+\end{minipage}
+
+\subsection{Cranked Nilsson-Strutinsky Calculations}
+As described in~\cref{ssec: nilsson_strutinsky_method}, the Nilsson-Strutinsky method combines the liquid-drop with shell corrections. The cranked Nilsson-Strutinsky calculations follow this scheme:
+\begin{itemize}
+  \item Calculate shell corrections from cranking model
+  \item Combine with liquid-drop energy
+  \item Calculate potential energy as a function of rotational frequency $ω$
+\end{itemize}
+The result is the shape of the nucleus changing as a function of its angular momentum, as seen in~\cref{fig: ang_momentum_shape}. As the orbitals change in energy, new gaps appear, meaning stability. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{ang_momentum_shape.png}
+\caption{}
+\label{fig: ang_momentum_shape}
+\end{figure}
+
+\subsection{Energetically Favoured Configuration when Cranked}
+With a large $\left|j\right|$ and small $Ω$ we have two particles of opposite $j$-values which are paired up. They negate each other's spin contribution, leaving a $0^{+}$ state for an even-even nucleus shown in~\cref{fig: paired}. At a large rotational frequency $ω$, it becomes favorable to have two particles both "swimming with" the rotation of the potential instead of pairing, as seen in~\cref{fig: unpaired}
+\begin{minipage}[h!]{0.5\textwidth}
+  \vspace{.375cm}
+\centering
+\includegraphics[width = \linewidth]{paired.png}
+\captionof{figure}{}
+\label{fig: paired}
+\end{minipage}
+\begin{minipage}[h!]{0.5\textwidth}
+\centering
+\includegraphics[width = \linewidth]{unpaired.png}
+\captionof{figure}{}
+\label{fig: unpaired}
+\end{minipage}
+
+\subsection{Coriolis Anti-Pairing}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{-6cm}
+In an even-even nucleus with all nucleons paired we have $R = I$, meaning the rotational band energy is given by:
+\begin{equation}
+  E_{\text{rot}} = \frac{ℏ^2}{2 \mathfrak{I}}R(R+1) = \frac{ℏ^2}{2 \mathfrak{I}}I(I+1)
+\end{equation}
+Given two rotationally aligned nuclei with high $j$ and low $Ω$, we can break a pair by spending twice the energy of the odd-even mass difference:
+\begin{equation}
+  E ≈ 2Δ + \frac{ℏ^2}{2 \mathfrak{I}}(I - α)(I - α + 1)
+\end{equation}
+At a sufficiently high angular momenta, the decoupled particles have a lower energy configuration, and the nucleus follows the yrast-line shown in~\cref{fig: yrast_line}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\centering
+\includegraphics[width = \linewidth]{yrast_line.png}
+\captionof{figure}{}
+\label{fig: yrast_line}
+\end{minipage}
+
+
+\subsection{Competing Configurations and its Consequences}
+\subsubsection{Energy Spectra}
+Take the example of $\ce{^{158}Er}$ shown in~\cref{fig: Er158_spectra}. Instead of the $γ$ energies rising in an evenly spaced manner with angular momentum, we suddenly observe a lowering in energy from the $12^{+} → 10^{+}$transition~\cref{fig: Er158_spectra} (1), to the $14^{+} → 12^{+}$ and $16^{+} → 14^{+}$ transitions (2,3), which later start increasing at the $18^{+} → 16^{+}$ transition (4). 
+
+This is due to the angular momentum being $12$, making the broken pair configuration in~\cref{fig: unpaired} energetically favorable and thus a competing configuration, as the nucleus follows the yrast line in~\cref{fig: yrast_line}, The slower increases in energy leads to a smaller derivative and therefore lower $γ$ energies and closer spacing of levels seen in the second band of~\cref{fig: Er158_bands}.
+
+\begin{minipage}[t]{0.65\textwidth}
+\vspace{0cm}
+  \centering
+\includegraphics[width = \textwidth]{Er158_spectra.png}
+\captionof{figure}{}
+\label{fig: Er158_spectra}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}
+\vspace{0cm}
+  \centering
+\includegraphics[width = \textwidth]{Er158_bands.png}
+\captionof{figure}{}
+\label{fig: Er158_bands}
+\end{minipage}
+
+\vspace{-0.5cm}
+\subsubsection{Angular Momentum and Moment of Inertia}
+The yrast-line is somewhat continuous, but the angular momentum makes a sharp jump for the different bands as seen in~\cref{fig: pairbreaking_ang_mom}. This is due to a broken pair making the nucleus made of bosons (pairs) to having fermions. This means we lose the superfluidity bosons give us. The nucleus becomes more rigid, which increases its angular momentum sharply. 
+
+\subsubsection{Rotational Frequency and Angular Momentum}
+If a pair is broken, then the nucleus becomes more rigid. This means that for a lower angular frequency, we observe a higher moment of inertia. The added moment of inertia from two aligned nucleons in $i_{13/2}$ will yield the added $13/2ℏ + 11/2ℏ = 12ℏ$ shown in~\cref{fig: paired_vs_unpaired}, yields the gap shown in their angular momentum for the same angular frequency shown in~\cref{fig: ang_freq_vs_ang_mom}.
+
+\subsubsection{Rotational Frequency and Moment of Inertia}
+We see clear signs of pair-breaking as the moment of inertia sharply increase while the angular frequency decrease. The lower part of the green line comes from the paired configuration, while the upper part from the unpaired configuration in~\cref{fig: paired_vs_unpaired}, as shown in~\cref{fig: ang_freq_vs_mom_inertia}. This aligns with the increase in angular momentum for the same angular frequency shown in~\cref{fig: ang_freq_vs_ang_mom}. 
+
+\begin{minipage}[t]{0.33\textwidth}
+\centering
+\includegraphics[width = \linewidth]{pairbreaking_ang_mom.png}
+\captionof{figure}{}\hfill
+\label{fig: pairbreaking_ang_mom}
+\end{minipage}
+\begin{minipage}[t]{0.33\textwidth}
+\centering
+\includegraphics[width = \linewidth]{ang_freq_vs_ang_mom.png}
+\captionof{figure}{}\hfill
+\label{fig: ang_freq_vs_ang_mom}
+\end{minipage}
+\begin{minipage}[t]{0.33\textwidth}
+\centering
+\includegraphics[width = \linewidth]{ang_freq_vs_mom_inertia.png}
+\captionof{figure}{}
+\label{fig: ang_freq_vs_mom_inertia}
+\end{minipage}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{paired_vs_unpaired.png}
+\caption{}
+\label{fig: paired_vs_unpaired}
+\end{figure}
+
+
+
+\subsubsection{Backbending}
+Backbending occurs when angular frequency decrease as we increase angular momentum. This is due to pair breaking, aligning the nucleons angular momentum and making the nucleus more rigid, decreasing the needed angular frequency. This can happen multiple times, as seen in~\cref{fig: backbending}. This appears in the band as a sudden shift in spacing of energy levels within the band, shown in~\cref{fig: Yb160_band}. 
+
+\begin{minipage}[t]{0.8\textwidth}
+\vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{backbending.png}
+\captionof{figure}{}
+\label{fig: backbending}
+\end{minipage}
+\begin{minipage}[t]{0.175\textwidth}
+\vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{Yb160_band.png}
+\captionof{figure}{}
+\label{fig: Yb160_band}
+\end{minipage}
+
+\subsubsection{High Spin}
+At higher spins we move from ground state rotations in a prolate shape, to aligning neutrons, then protons, then full band termination where all valence nucleons are aligned and we have a more oblate shape. With higher angular momentum we begin having core breaking excitations where we pluck out nucleons from the core, aligning them as well moving to a triaxial shape. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .55\textwidth]{high_spin.png}
+\caption{}
+\label{fig: high_spin}
+\end{figure}
+
+
+\section{Pairing}
+We have evidence for pairing by the staggering of the neutron separation energy~\cref{fig: Sn_stagger} (easier to remove the second one in a pair) and the high lying $2^{+}$ in magic nuclei with two magic numbers~\cref{fig: high2plus}. As the nuclear force  is extremely short-ranged, we can approximate the interaction as a $δ$-force: Only active when nucleons are in close contact. 
+
+The Pauli exclusion principle forbids two fermions from having identical angular momentum, so the next-best thing is having opposite angular momenta, to at least stay in the same plane~\cref{fig: pauli_pairing}. 
+
+\begin{minipage}[h!]{0.8\textwidth}
+  \vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{Sn_stagger.png}
+\captionof{figure}{}
+\label{fig: Sn_stagger}
+\end{minipage}\hfill
+\begin{minipage}[h!]{0.2\textwidth}
+  \vspace{0cm}
+\centering
+\includegraphics[width = \linewidth]{high2plus.png}
+\captionof{figure}{}
+\label{fig: high2plus}
+\end{minipage}
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .85\textwidth]{pauli_pairing.png}
+\caption{}
+\label{fig: pauli_pairing}
+\end{figure}
+
+
+\subsection{TBME in $δ$ Interaction}
+The pairing interaction is shown in~\cref{eq: V_pair}. The diagonal elements represent $j_1 = j_2 = j_3 = j_4$, which creates an attractive interaction if all particles couple to $J = 0$. The non-diagonal elements represent the scattering of particle pairs from one orbital to another.
+\begin{equation}\label{eq: V_pair}
+  \left<j_1j_2J\right|V_{\text{pair}}\left|j_3j_4J'\right> = -G \sqrt{(j_1 + 1/2)(j_3 + 1/2)}δ_{j_1j_2}δ_{j_3j_4}δ_{J 0}δ_{J' 0}
+\end{equation}
+
+\subsection{BCS Formalism}
+We build our wavefunction from an empty state using creation and annihilation operators, in which $V_{ν}^2$ and $U_{ν}^2$ is the probability of a pair occupying and not occupying an orbital $ν$, respectively. 
+\begin{equation}
+  \left|BCS\right> = ∏_{ν}^{} \left(U_{ν} + V_{ν}a^{†}_{ν}a^{†}_{\bar{ν}}\right) \left|0\right>
+\end{equation}
+
+\subsubsection{Superposition of the Number of Particles}
+Given two possible states (arbitrary) $r$ and $s$, we get the following wavefunction in a superpositions of the number of particles: 
+\begin{equation}
+  \left|ψ\right> = \left(\underbrace{U_rU_s}_{0 \text{ pairs}} + \underbrace{U_rV_sa^{†}_sa^{†}_{\bar{s}}}_{1 \text{ pair}} + \underbrace{U_sV_ra^{†}_ra^{†}_{\bar{r}}}_{1 \text{ pair}} + \underbrace{V_rV_sa^{†}_ra^{†}_{\bar{r}}a^{†}_{s}a^{†}_{\bar{s}}}_{2 \text{ pairs}}\right)\left|0\right>
+\end{equation}
+To get the average number of particles correct we shift the energy by using the number of particles and the Fermi level: 
+\begin{equation}
+  \hat{H}' = \hat{H} - λ\hat{N}
+\end{equation}
+
+\subsubsection{Turning on Pairing}
+The mixing of  levels causes repulsion around the Fermi level. We get the possibility of finding pairs above fermi. The pairing strength $Δ$ is a parameter.
+\begin{equation}
+  U^2_{ν} = \frac{1}{2} \left(1 + \frac{e_{ν} - λ}{\sqrt{(e_{ν} - λ)}^2 + Δ^2}\right)  \quad , \quad V^2_{ν} = \frac{1}{2} \left(1 - \frac{e_{ν} - λ}{\sqrt{(e_{ν} - λ)}^2 + Δ^2}\right)  \quad , \quad E=  \sqrt{\left(e_{ν} - λ\right)^2 + Δ^2}
+\end{equation}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{pairing_vs_no_pairing.png}
+\caption{}
+\label{fig: pairing_vs_no_pairing}
+\end{figure}
+
+\subsection{Cranking the Pairs}
+By adding pairing we lift the first excited state up. After cranking, we see the splitting of orbitals. The pair gap is closed as rotation increase. When above a critical frequency, we observe the two lowest orbitals crossing 0 energy at frequency of  $≈ 0.2ω$, while another orbital crosses at a frequency $≈ 0.4\ ℏω$. Instead of staying in a coupled $0^{+}$ state it is more energetically favoured to have a pair in the orbitals above. 
+\begin{figure}[h!]
+\centering
+\includegraphics[width = \textwidth]{cranked_pairing.png}
+\caption{}
+\label{fig: cranked_pairing}
+\end{figure}
+
+\subsection{Quasiparticle Routhians}
+These quasiparticles let us treat particles and holes on equal footing. We get particle orbitals from above, and hole orbitals from below~\cref{fig: cranked_pairing_orbitals}. The only good quantum numbers are parity and signature. We observe an alignment frequency when orbitals cross 0 (I), mixing of high and low $Ω$ (II) and splitting of signatures (III), as shown in~\cref{fig: cranked_pairing_features}. 
+
+\begin{minipage}[t]{0.5\textwidth}
+\centering
+\includegraphics[width = \linewidth]{cranked_pairing_orbitals.png}
+\captionof{figure}{}
+\label{fig: cranked_pairing_orbitals}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\centering
+\includegraphics[width = \linewidth]{cranked_pairing_features.png}
+\captionof{figure}{}
+\label{fig: cranked_pairing_features}
+\end{minipage}
+\FloatBarrier
+
+\subsection{Example: $\ce{^{160}Yb}$}
+We observe the expected back-bending in the angular momentum, as in pair breaking, in the left panel of~\cref{fig: Yb160_ang_freq_vs_ang_mom}. The band in~\cref{fig: Yb160_band} also shows a sudden increase in level density. To better visualize the change, we can normalize by the ground-state band, shown in the right panel of~\cref{fig: Yb160_ang_freq_vs_ang_mom}.
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .9\textwidth]{Yb160_ang_freq_vs_ang_mom.png}
+\caption{}
+\label{fig: Yb160_ang_freq_vs_ang_mom}
+\end{figure}
+
+
+We observe discontinuities in the energy in the rotating frame $E'$ and infer these to be the crossing frequencies~\cref{fig: Yb160_single_particle_energies}. The pair breaking will give a new moment of inertia which we fit to the single particle energies.  
+\begin{equation}
+  E' = E - ωI_x  \quad , \quad I_{x,g}(ω) = \mathfrak{I}_0ω + \mathfrak{I}_1ω^3
+\end{equation}
+
+
+
+The orbitals we create should be at their closest at these frequencies, and the backbending jump should correspond to the pairs that got broken. A larger slope in the case of $ω_1$ implies a large jump in angular momentum, while the opposite holds for $ω_2$. 
+
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width = .5\textwidth]{Yb160_single_particle_energies.png}
+\caption{}
+\label{fig: Yb160_single_particle_energies}
+\end{figure}
+\begin{minipage}[t]{0.4\textwidth}
+\centering
+\includegraphics[width = \linewidth]{Yb160_energies_backbending.png}
+\captionof{figure}{}
+\label{fig: Yb160_energies_backbending}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\centering
+\includegraphics[width = \linewidth]{Yb160_orbital_freq.png}
+\captionof{figure}{}
+\label{fig: Yb160_orbital_freq}
+\end{minipage}
+
+
+
+\end{document}
